@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s · htsecurity",
   },
   description:
-    "Herramientas de código abierto para macOS, Linux, PS5 y desarrolladores. Descubre llm-web-guard, ipp-doctor, cups-support-bundle, sbtfix, MacVibe, HTransferPS5 y GTA VI Save Lab.",
+    "Herramientas de código abierto para macOS, Linux, PS5 y desarrolladores. Descubre header-replay, llm-web-guard, ipp-doctor, cups-support-bundle, sbtfix, MacVibe, HTransferPS5 y GTA VI Save Lab.",
   applicationName: "htsecurity",
   authors: [{ name: "htsecurity", url: "https://github.com/htsecurity" }],
   creator: "htsecurity",
@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     "ipp-doctor",
     "cups-support-bundle",
     "llm-web-guard",
+    "header-replay",
     "Linux",
     "MCP",
   ],

@@ -24,7 +24,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
             </div>
             <div className="max-w-[390px] lg:pb-2">
               <p className="leading-7 text-white/48">
-                Siete herramientas nacidas de una necesidad concreta. Cada una
+                Ocho herramientas nacidas de una necesidad concreta. Cada una
                 enlaza con su código, sus releases y sus instrucciones.
               </p>
               <a

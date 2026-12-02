@@ -44,7 +44,8 @@ export type Project = {
     | "savelab"
     | "ippdoctor"
     | "cupsbundle"
-    | "llmguard";
+    | "llmguard"
+    | "headerreplay";
 };
 
 type CuratedProject = Omit<Project, "stars" | "forks"> & {
@@ -53,6 +54,30 @@ type CuratedProject = Omit<Project, "stars" | "forks"> & {
 };
 
 const curatedProjects: CuratedProject[] = [
+  {
+    slug: "header-replay",
+    name: "header-replay",
+    shortName: "header-replay",
+    eyebrow: "SEGURIDAD SIN SUSTOS",
+    headline: "Prueba tus cabeceras antes de romper producción.",
+    description:
+      "Simula CSP y otras cabeceras en Chromium, compara el antes y el después, y detecta scripts, estilos o peticiones rotas antes de desplegar. CLI, MCP y GitHub Action.",
+    repository: "https://github.com/htsecurity/header-replay",
+    release: "https://github.com/htsecurity/header-replay/releases/latest",
+    language: "Python",
+    license: "MIT",
+    fallbackStars: 0,
+    fallbackForks: 0,
+    platform: "CLI · MCP · GitHub Action",
+    tags: ["Playwright", "CSP", "Web Security"],
+    image: "/projects/header-replay-report.png",
+    imageAlt:
+      "Informe de header-replay con capturas del antes y el después",
+    imageWidth: 1200,
+    imageHeight: 825,
+    icon: "/projects/header-replay-icon.png",
+    visual: "headerreplay",
+  },
   {
     slug: "llm-web-guard",
     name: "llm-web-guard",

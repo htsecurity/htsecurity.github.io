@@ -62,6 +62,12 @@ const visualStyles = {
     accent: "text-acid",
     icon: "bg-acid text-[#15190f]",
   },
+  headerreplay: {
+    card: "bg-[#10171c]",
+    glow: "from-[#64c7ff]/20",
+    accent: "text-[#8dd6ff]",
+    icon: "bg-[#8dd6ff] text-[#10202a]",
+  },
 };
 
 type ProjectCardProps = {
