@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import { z } from "zod";
 
 const repositorySchema = z.object({
@@ -169,9 +168,6 @@ export function mergeRepositories(repositories: Repository[]): Project[] {
 export const fallbackProjects = curatedProjects.map(toProject);
 
 export async function getProjects(): Promise<Project[]> {
-  "use cache";
-  cacheLife("hours");
-
   try {
     const response = await fetch(
       "https://api.github.com/users/htsecurity/repos?per_page=100&sort=updated",

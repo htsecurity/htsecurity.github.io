@@ -20,3 +20,10 @@ catalogue and GitHub integration are in `src/lib/projects.ts`.
 The interface uses real screenshots from each project. Tests cover repository
 merging, page rendering, mobile navigation and horizontal overflow at 375,
 768 and 1440 px.
+
+## Deployment
+
+Pushes to `main` deploy the static export to GitHub Pages through
+`.github/workflows/deploy.yml`. The workflow also runs every day to refresh the
+public GitHub repository metadata. The production URL is
+https://htsecurity.github.io.

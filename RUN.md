@@ -17,12 +17,15 @@ pnpm dev
 
 Open http://localhost:3000.
 
-For a production check:
+For a static production preview:
 
 ```bash
 pnpm build
-pnpm start
+python3 -m http.server 3000 --directory out
 ```
+
+Open http://localhost:3000. The `out/` directory is exactly what GitHub
+Pages publishes.
 
 ## Checks
 
@@ -33,4 +36,4 @@ pnpm test:e2e    # Playwright against the local site
 
 ## Stop
 
-Press Ctrl+C in the terminal running `pnpm dev` or `pnpm start`.
+Press Ctrl+C in the terminal running `pnpm dev` or the static preview server.
