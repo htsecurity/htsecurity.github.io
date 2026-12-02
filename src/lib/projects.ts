@@ -85,7 +85,7 @@ const curatedProjects: CuratedProject[] = [
     eyebrow: "SEGURIDAD PARA APPS CON IA",
     headline: "Tu app usa IA. Que no sea tu talón de Aquiles.",
     description:
-      "CLI, GitHub Action y servidor MCP que detecta claves expuestas, prompts manipulables, salidas inseguras y endpoints de IA sin controles. Revisión opcional con Ollama o OpenRouter.",
+      "CLI, GitHub Action y MCP para apps con IA: claves expuestas, prompts manipulables, salidas hacia eval/shell/URLs y herramientas con shell o SQL. Baseline, supresiones y revisión con Ollama o OpenRouter.",
     repository: "https://github.com/htsecurity/llm-web-guard",
     release: "https://github.com/htsecurity/llm-web-guard/releases/latest",
     language: "Python",
