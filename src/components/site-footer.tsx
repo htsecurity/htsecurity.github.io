@@ -1,9 +1,16 @@
 import { ArrowUp, ArrowUpRight, Heart } from "lucide-react";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { Brand, GitHubIcon } from "./brand";
 import { MagneticLink } from "./magnetic-link";
 import { Reveal } from "./reveal";
 
-export function SiteFooter() {
+type SiteFooterProps = {
+  locale?: Locale;
+};
+
+export function SiteFooter({ locale = "es" }: SiteFooterProps) {
+  const t = getDictionary(locale).footer;
+
   return (
     <footer id="contacto" className="relative overflow-hidden pt-24 sm:pt-32">
       <div
@@ -16,16 +23,15 @@ export function SiteFooter() {
             <div className="flex items-center justify-center gap-3">
               <span className="eyebrow text-acid">03</span>
               <span className="h-px w-10 bg-white/18" />
-              <span className="eyebrow text-white/38">El código está ahí</span>
+              <span className="eyebrow text-white/38">{t.eyebrow}</span>
             </div>
             <h2 className="display-title mx-auto mt-9 text-[clamp(3.5rem,8vw,8.4rem)] font-medium">
-              ¿Te resulta útil?
+              {t.titleLine1}
               <br />
-              <span className="text-gradient">Pásate por GitHub.</span>
+              <span className="text-gradient">{t.titleLine2}</span>
             </h2>
             <p className="mx-auto mt-7 max-w-[560px] text-lg leading-8 text-white/45">
-              Descarga una release, abre una issue o deja una estrella. Cada
-              gesto ayuda a que estas herramientas lleguen más lejos.
+              {t.intro}
             </p>
             <div className="mt-9 flex justify-center">
               <MagneticLink
@@ -35,7 +41,7 @@ export function SiteFooter() {
                 className="group inline-flex min-h-15 items-center gap-3 rounded-full bg-acid px-8 py-4 font-semibold text-[#11140d]"
               >
                 <GitHubIcon className="size-5" />
-                Explorar @htsecurity
+                {t.cta}
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </MagneticLink>
             </div>
@@ -43,11 +49,11 @@ export function SiteFooter() {
         </Reveal>
 
         <div className="flex flex-col gap-7 py-8 md:flex-row md:items-center md:justify-between">
-          <Brand />
+          <Brand locale={locale} />
           <p className="flex items-center gap-2 text-sm text-white/32">
-            Hecho con intención
+            {t.madeWith}
             <Heart className="size-3.5 fill-acid/80 text-acid" />
-            y código abierto
+            {t.andOpenSource}
           </p>
           <div className="flex items-center gap-6">
             <a
@@ -62,7 +68,7 @@ export function SiteFooter() {
               href="#inicio"
               className="group inline-flex min-h-11 items-center gap-2 text-sm text-white/45 hover:text-white"
             >
-              Volver arriba
+              {t.backToTop}
               <span className="grid size-8 place-items-center rounded-full border border-white/12 transition-colors group-hover:border-acid/50 group-hover:text-acid">
                 <ArrowUp className="size-3.5" />
               </span>

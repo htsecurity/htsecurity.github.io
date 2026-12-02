@@ -16,6 +16,7 @@ import {
   Headphones,
   Star,
 } from "lucide-react";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
 import { Reveal } from "./reveal";
 
@@ -74,10 +75,17 @@ type ProjectCardProps = {
   project: Project;
   index: number;
   columnClass?: string;
+  locale?: Locale;
 };
 
-export function ProjectCard({ project, index, columnClass }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  index,
+  columnClass,
+  locale = "es",
+}: ProjectCardProps) {
   const reduceMotion = useReducedMotion();
+  const t = getDictionary(locale).card;
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const smoothX = useSpring(pointerX, { stiffness: 130, damping: 24 });
@@ -153,7 +161,7 @@ export function ProjectCard({ project, index, columnClass }: ProjectCardProps) {
               href={project.repository}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Abrir ${project.name} en GitHub`}
+              aria-label={t.openOnGitHub(project.name)}
               className="grid size-11 shrink-0 place-items-center rounded-full border border-white/12 bg-black/10 transition-colors hover:border-white/30 hover:bg-white/10"
             >
               <ArrowUpRight className="size-[18px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -192,11 +200,11 @@ export function ProjectCard({ project, index, columnClass }: ProjectCardProps) {
               ))}
             </div>
             <div className="flex items-center gap-4 text-xs text-white/45">
-              <span className="flex items-center gap-1.5" title="Estrellas">
+              <span className="flex items-center gap-1.5" title={t.stars}>
                 <Star className="size-3.5" />
                 {project.stars}
               </span>
-              <span className="flex items-center gap-1.5" title="Forks">
+              <span className="flex items-center gap-1.5" title={t.forks}>
                 <GitFork className="size-3.5" />
                 {project.forks}
               </span>
@@ -228,14 +236,19 @@ export function ProjectCard({ project, index, columnClass }: ProjectCardProps) {
           className="absolute right-10 bottom-10 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-[#11130f] shadow-xl transition-[opacity,transform] duration-300 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:focus-visible:translate-y-0 md:focus-visible:opacity-100 sm:right-12 sm:bottom-12"
         >
           <Download className="size-3.5" />
-          Descargar
+          {t.download}
         </a>
       </motion.article>
     </Reveal>
   );
 }
 
-export function ProjectGrid({ projects }: { projects: Project[] }) {
+type ProjectGridProps = {
+  projects: Project[];
+  locale?: Locale;
+};
+
+export function ProjectGrid({ projects, locale = "es" }: ProjectGridProps) {
   return (
     <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-12">
       {projects.map((project, index) => (
@@ -243,6 +256,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
           key={project.slug}
           project={project}
           index={index}
+          locale={locale}
           columnClass={
             projects.length === 7 && index >= 4 ? "md:col-span-4" : undefined
           }

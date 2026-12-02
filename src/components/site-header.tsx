@@ -1,20 +1,25 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Languages, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { Brand, GitHubIcon } from "./brand";
 
-const links = [
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Filosofía", href: "#filosofia" },
-  { label: "Contacto", href: "#contacto" },
-];
+type SiteHeaderProps = {
+  locale?: Locale;
+};
 
-export function SiteHeader() {
+export function SiteHeader({ locale = "es" }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  const t = getDictionary(locale);
+  const links = [
+    { label: t.header.projects, href: "#proyectos" },
+    { label: t.header.philosophy, href: "#filosofia" },
+    { label: t.header.contact, href: "#contacto" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -39,9 +44,9 @@ export function SiteHeader() {
       }`}
     >
       <div className="section-shell flex h-[76px] items-center justify-between">
-        <Brand />
+        <Brand locale={locale} />
 
-        <nav aria-label="Navegación principal" className="hidden md:block">
+        <nav aria-label={t.header.mainNav} className="hidden md:block">
           <ul className="flex items-center gap-8">
             {links.map((link) => (
               <li key={link.href}>
@@ -56,20 +61,31 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <a
-          href="https://github.com/htsecurity"
-          target="_blank"
-          rel="noreferrer"
-          className="group hidden items-center gap-2 rounded-full border border-white/14 py-2 pr-3 pl-4 text-sm transition-colors hover:border-acid/60 hover:bg-acid/6 md:inline-flex"
-        >
-          <GitHubIcon className="size-4" />
-          <span>GitHub</span>
-          <ArrowUpRight className="size-3.5 text-acid transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
+        <div className="hidden items-center gap-3 md:flex">
+          <a
+            href={t.header.switchHref}
+            hrefLang={locale === "es" ? "en" : "es"}
+            aria-label={t.header.switchAria}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/14 px-4 text-sm text-white/75 transition-colors hover:border-acid/60 hover:text-white"
+          >
+            <Languages className="size-4 text-acid" />
+            {t.header.switchShort}
+          </a>
+          <a
+            href="https://github.com/htsecurity"
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/14 py-2 pr-3 pl-4 text-sm transition-colors hover:border-acid/60 hover:bg-acid/6"
+          >
+            <GitHubIcon className="size-4" />
+            <span>GitHub</span>
+            <ArrowUpRight className="size-3.5 text-acid transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </div>
 
         <button
           type="button"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          aria-label={open ? t.header.closeMenu : t.header.openMenu}
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
@@ -89,7 +105,7 @@ export function SiteHeader() {
             transition={{ duration: 0.25 }}
             className="fixed inset-x-0 top-[76px] bottom-0 border-t border-white/8 bg-[#080908] px-6 py-8 md:hidden"
           >
-            <nav aria-label="Navegación móvil">
+            <nav aria-label={t.header.mobileNav}>
               <ul className="space-y-2">
                 {links.map((link, index) => (
                   <motion.li
@@ -111,16 +127,25 @@ export function SiteHeader() {
               </ul>
             </nav>
             <a
+              href={t.header.switchHref}
+              hrefLang={locale === "es" ? "en" : "es"}
+              aria-label={t.header.switchAria}
+              className="mt-8 flex items-center justify-center gap-3 rounded-2xl border border-white/14 px-5 py-4 font-medium"
+            >
+              <Languages className="size-5 text-acid" />
+              {t.header.switchTo}
+            </a>
+            <a
               href="https://github.com/htsecurity"
               target="_blank"
               rel="noreferrer"
-              className="mt-8 flex items-center justify-center gap-3 rounded-2xl bg-acid px-5 py-4 font-semibold text-[#11140d]"
+              className="mt-3 flex items-center justify-center gap-3 rounded-2xl bg-acid px-5 py-4 font-semibold text-[#11140d]"
             >
               <GitHubIcon className="size-5" />
-              Ver perfil en GitHub
+              {t.header.viewProfile}
             </a>
             <p className="eyebrow mt-8 text-center text-white/35">
-              Open source · Hecho con intención
+              {t.header.tagline}
             </p>
           </motion.div>
         )}

@@ -1,15 +1,11 @@
-const technologies = [
-  "SWIFTUI",
-  "PYTHON",
-  "ELECTRON",
-  "BLUETOOTH",
-  "LIQUID GLASS",
-  "SHA-256",
-  "OPEN SOURCE",
-  "LOCAL FIRST",
-];
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-export function TechMarquee() {
+type TechMarqueeProps = {
+  locale?: Locale;
+};
+
+export function TechMarquee({ locale = "es" }: TechMarqueeProps) {
+  const technologies = getDictionary(locale).marquee;
   const repeated = [...technologies, ...technologies];
 
   return (

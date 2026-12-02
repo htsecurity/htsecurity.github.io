@@ -10,16 +10,23 @@ import {
 } from "motion/react";
 import type { MouseEvent } from "react";
 import { ArrowDown, ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { GitHubIcon } from "./brand";
 import { MagneticLink } from "./magnetic-link";
 
 type HeroProps = {
   projectCount: number;
   totalStars: number;
+  locale?: Locale;
 };
 
-export function Hero({ projectCount, totalStars }: HeroProps) {
+export function Hero({
+  projectCount,
+  totalStars,
+  locale = "es",
+}: HeroProps) {
   const reduceMotion = useReducedMotion();
+  const t = getDictionary(locale).hero;
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const smoothX = useSpring(pointerX, { stiffness: 70, damping: 22 });
@@ -63,7 +70,7 @@ export function Hero({ projectCount, totalStars }: HeroProps) {
               <span className="relative inline-flex size-2 rounded-full bg-acid" />
             </span>
             <span className="eyebrow text-white/65">
-              {projectCount} proyectos · Código abierto
+              {t.badge(projectCount)}
             </span>
           </motion.div>
 
@@ -79,7 +86,7 @@ export function Hero({ projectCount, totalStars }: HeroProps) {
                   ease: [0.16, 1, 0.3, 1],
                 }}
               >
-                Pequeñas apps.
+                {t.titleLine1}
               </motion.span>
             </span>
             <span className="block overflow-hidden pb-3">
@@ -93,7 +100,7 @@ export function Hero({ projectCount, totalStars }: HeroProps) {
                   ease: [0.16, 1, 0.3, 1],
                 }}
               >
-                Grandes superpoderes.
+                {t.titleLine2}
               </motion.span>
             </span>
           </h1>
@@ -104,9 +111,7 @@ export function Hero({ projectCount, totalStars }: HeroProps) {
             transition={{ duration: 0.7, delay: 0.5 }}
             className="mt-7 max-w-[590px] text-base leading-7 text-white/58 sm:text-lg sm:leading-8"
           >
-            Herramientas nativas y abiertas para macOS, PS5 y desarrolladores.
-            Diseñadas para resolver problemas reales. Sin suscripciones, sin
-            telemetría y sin humo.
+            {t.intro}
           </motion.p>
 
           <motion.div
@@ -119,7 +124,7 @@ export function Hero({ projectCount, totalStars }: HeroProps) {
               href="#proyectos"
               className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-acid px-7 text-sm font-semibold text-[#11140d]"
             >
-              Explorar proyectos
+              {t.explore}
               <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-1" />
             </MagneticLink>
             <MagneticLink
@@ -129,7 +134,7 @@ export function Hero({ projectCount, totalStars }: HeroProps) {
               className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-white/14 bg-white/[0.035] px-7 text-sm font-medium text-white"
             >
               <GitHubIcon className="size-[18px]" />
-              Ver en GitHub
+              {t.github}
               <ArrowUpRight className="size-4 text-white/45 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-acid" />
             </MagneticLink>
           </motion.div>
@@ -141,19 +146,19 @@ export function Hero({ projectCount, totalStars }: HeroProps) {
             className="mt-12 flex flex-wrap gap-x-10 gap-y-5"
           >
             <div>
-              <dt className="eyebrow text-white/32">Proyectos propios</dt>
+              <dt className="eyebrow text-white/32">{t.ownProjects}</dt>
               <dd className="mt-2 text-2xl font-medium tracking-[-0.04em]">
                 {String(projectCount).padStart(2, "0")}
               </dd>
             </div>
             <div>
-              <dt className="eyebrow text-white/32">GitHub stars</dt>
+              <dt className="eyebrow text-white/32">{t.stars}</dt>
               <dd className="mt-2 text-2xl font-medium tracking-[-0.04em]">
                 {totalStars}
               </dd>
             </div>
             <div>
-              <dt className="eyebrow text-white/32">Filosofía</dt>
+              <dt className="eyebrow text-white/32">{t.philosophy}</dt>
               <dd className="mt-2 text-2xl font-medium tracking-[-0.04em]">
                 Local<span className="text-acid">.</span>first
               </dd>
@@ -168,7 +173,7 @@ export function Hero({ projectCount, totalStars }: HeroProps) {
           className="hero-stage relative mx-auto h-[520px] w-full max-w-[620px] sm:h-[610px] lg:h-[650px]"
           onMouseMove={handleStageMove}
           onMouseLeave={resetStage}
-          aria-label="Composición con capturas reales de HTransferPS5, sbtfix y MacVibe"
+          aria-label={t.stageAlt}
           role="img"
         >
           <div
@@ -247,9 +252,9 @@ export function Hero({ projectCount, totalStars }: HeroProps) {
                 <Check className="size-4" strokeWidth={2.5} />
               </span>
               <span>
-                <span className="block text-xs font-medium">SHA-256 verified</span>
+                <span className="block text-xs font-medium">{t.verified}</span>
                 <span className="eyebrow mt-1 block text-[0.5rem] text-white/35">
-                  Todo en tu equipo
+                  {t.onDevice}
                 </span>
               </span>
             </div>
@@ -259,7 +264,7 @@ export function Hero({ projectCount, totalStars }: HeroProps) {
                 <Sparkles className="size-4" />
               </span>
               <span className="eyebrow text-[0.55rem] text-white/65">
-                Open source
+                {t.openSource}
               </span>
             </div>
           </motion.div>
@@ -267,9 +272,9 @@ export function Hero({ projectCount, totalStars }: HeroProps) {
       </div>
 
       <div className="section-shell hidden items-center justify-between border-t border-white/8 py-5 lg:flex">
-        <span className="eyebrow text-white/28">Scroll para descubrir</span>
-        <span className="eyebrow text-white/28">macOS · Windows · Linux</span>
-        <span className="eyebrow text-white/28">Diseñado para ser útil</span>
+        <span className="eyebrow text-white/28">{t.scroll}</span>
+        <span className="eyebrow text-white/28">{t.platforms}</span>
+        <span className="eyebrow text-white/28">{t.designed}</span>
       </div>
     </section>
   );

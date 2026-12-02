@@ -1,6 +1,9 @@
+import { getDictionary, type Locale } from "@/lib/i18n";
+
 type BrandProps = {
   className?: string;
   compact?: boolean;
+  locale?: Locale;
 };
 
 export function BrandMark({ className = "" }: { className?: string }) {
@@ -22,11 +25,17 @@ export function BrandMark({ className = "" }: { className?: string }) {
   );
 }
 
-export function Brand({ className = "", compact = false }: BrandProps) {
+export function Brand({
+  className = "",
+  compact = false,
+  locale = "es",
+}: BrandProps) {
+  const t = getDictionary(locale);
+
   return (
     <a
       href="#inicio"
-      aria-label="htsecurity, volver al inicio"
+      aria-label={t.brand.homeAria}
       className={`group inline-flex min-h-11 items-center gap-3 ${className}`}
     >
       <BrandMark className="size-9 transition-transform duration-500 group-hover:rotate-45" />

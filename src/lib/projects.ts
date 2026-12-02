@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Locale } from "./i18n";
 
 const repositorySchema = z.object({
   name: z.string(),
@@ -247,6 +248,79 @@ const curatedProjects: CuratedProject[] = [
   },
 ];
 
+type ProjectCopy = Pick<
+  Project,
+  "eyebrow" | "headline" | "description" | "imageAlt"
+> &
+  Partial<Pick<Project, "tags">>;
+
+const englishCopy: Record<string, ProjectCopy> = {
+  "header-replay": {
+    eyebrow: "SECURITY WITHOUT SURPRISES",
+    headline: "Test your headers before you break production.",
+    description:
+      "Simulates CSP and other headers in Chromium, compares before and after, and catches broken scripts, styles or requests before you deploy. CLI, MCP and GitHub Action.",
+    imageAlt: "header-replay report with before-and-after screenshots",
+  },
+  "llm-web-guard": {
+    eyebrow: "SECURITY FOR AI APPS",
+    headline: "Your app uses AI. Don't let it be your Achilles' heel.",
+    description:
+      "CLI, GitHub Action and MCP for AI apps: exposed keys, prompt injection paths, output flowing into eval/shell/URLs, and tools with shell or SQL access. Baselines, suppressions and review with Ollama or OpenRouter.",
+    imageAlt: "llm-web-guard showing findings and an Ollama review",
+  },
+  "ipp-doctor": {
+    eyebrow: "PRINTING WITHOUT MYSTERIES",
+    headline: "Your printer won't print. Find out why.",
+    description:
+      "Read-only IPP diagnostics for Linux and macOS. Checks DNS, connectivity, driverless formats, queue and supplies, then explains the next step. No root.",
+    imageAlt:
+      "ipp-doctor output with a successful IPP diagnosis and recommendations",
+  },
+  "cups-support-bundle": {
+    eyebrow: "SUPPORT WITHOUT OVERSHARING",
+    headline: "A CUPS report. Without the extra data.",
+    description:
+      "Collects CUPS diagnostics into an archive and redacts IPs, hostnames, credentials and other private data before you share it.",
+    imageAlt: "Terminal creating a sanitized CUPS support bundle",
+    tags: ["Python", "CUPS", "Privacy"],
+  },
+  sbtfix: {
+    eyebrow: "SOUND WITHOUT TETHERS",
+    headline: "Your Sony gear, finally in sync with your Mac.",
+    description:
+      "Switch between noise cancelling and ambient mode, tune the sound and check battery from the menu bar. No phone and no background processes.",
+    imageAlt: "sbtfix panel controlling ambient mode on Sony headphones",
+  },
+  macvibe: {
+    eyebrow: "AGENTS THAT DON'T SLEEP",
+    headline: "Close the lid. They keep working.",
+    description:
+      "Keeps your MacBook awake with the lid closed while your AI agents work, with battery protection, temperature limits and automatic shutdown.",
+    imageAlt: "MacVibe panel showing two agents working and battery status",
+  },
+  HTransferPS5: {
+    eyebrow: "BACKUPS WITH PROOF",
+    headline: "Your PS5 saves, safe and verified.",
+    description:
+      "Imports GarlicTransfer downloads, keeps multiple versions, verifies every file with SHA-256 and exports a copy whenever you need it.",
+    imageAlt: "HTransferPS5 library with a demo save backup",
+  },
+  "GTA-VI-Save-Lab": {
+    eyebrow: "EXPERIMENT WITHOUT FEAR",
+    headline: "Your save. Your rules. The original untouched.",
+    description:
+      "Edit money, characters, stats and completion progress in decrypted GTA VI saves. Every change is written to a new copy and verified.",
+    imageAlt: "GTA VI Save Lab overview with fictional save data",
+  },
+};
+
+function localize(project: CuratedProject, locale: Locale): CuratedProject {
+  if (locale === "es") return project;
+  const copy = englishCopy[project.slug];
+  return copy ? { ...project, ...copy } : project;
+}
+
 function toProject(project: CuratedProject): Project {
   const { fallbackStars, fallbackForks, ...rest } = project;
   return {
@@ -256,8 +330,12 @@ function toProject(project: CuratedProject): Project {
   };
 }
 
-export function mergeRepositories(repositories: Repository[]): Project[] {
-  return curatedProjects.map((project) => {
+export function mergeRepositories(
+  repositories: Repository[],
+  locale: Locale = "es",
+): Project[] {
+  return curatedProjects.map((original) => {
+    const project = localize(original, locale);
     const live = repositories.find(
       (repository) =>
         repository.name.toLowerCase() === project.slug.toLowerCase() &&
@@ -281,7 +359,13 @@ export function mergeRepositories(repositories: Repository[]): Project[] {
 
 export const fallbackProjects = curatedProjects.map(toProject);
 
-export async function getProjects(): Promise<Project[]> {
+export function getFallbackProjects(locale: Locale): Project[] {
+  return curatedProjects.map((project) => toProject(localize(project, locale)));
+}
+
+export async function getProjects(
+  locale: Locale = "es",
+): Promise<Project[]> {
   try {
     const response = await fetch(
       "https://api.github.com/users/htsecurity/repos?per_page=100&sort=updated",
@@ -294,11 +378,11 @@ export async function getProjects(): Promise<Project[]> {
       },
     );
 
-    if (!response.ok) return fallbackProjects;
+    if (!response.ok) return getFallbackProjects(locale);
 
     const repositories = z.array(repositorySchema).parse(await response.json());
-    return mergeRepositories(repositories);
+    return mergeRepositories(repositories, locale);
   } catch {
-    return fallbackProjects;
+    return getFallbackProjects(locale);
   }
 }

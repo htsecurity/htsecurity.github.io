@@ -7,22 +7,22 @@ import { SiteHeader } from "@/components/site-header";
 import { TechMarquee } from "@/components/tech-marquee";
 import { getProjects } from "@/lib/projects";
 
-export default async function Home() {
-  const projects = await getProjects();
+export default async function EnglishHome() {
+  const projects = await getProjects("en");
   const totalStars = projects.reduce((total, project) => total + project.stars, 0);
 
   return (
     <>
       <ScrollProgress />
       <div aria-hidden="true" className="noise" />
-      <SiteHeader />
+      <SiteHeader locale="en" />
       <main>
-        <Hero projectCount={projects.length} totalStars={totalStars} />
-        <TechMarquee />
-        <ProjectsSection projects={projects} />
-        <Philosophy />
+        <Hero projectCount={projects.length} totalStars={totalStars} locale="en" />
+        <TechMarquee locale="en" />
+        <ProjectsSection projects={projects} locale="en" />
+        <Philosophy locale="en" />
       </main>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

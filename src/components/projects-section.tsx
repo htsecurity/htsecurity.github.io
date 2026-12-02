@@ -1,10 +1,21 @@
 import { ArrowUpRight } from "lucide-react";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
 import { GitHubIcon } from "./brand";
 import { ProjectGrid } from "./project-card";
 import { Reveal } from "./reveal";
 
-export function ProjectsSection({ projects }: { projects: Project[] }) {
+type ProjectsSectionProps = {
+  projects: Project[];
+  locale?: Locale;
+};
+
+export function ProjectsSection({
+  projects,
+  locale = "es",
+}: ProjectsSectionProps) {
+  const t = getDictionary(locale).projects;
+
   return (
     <section id="proyectos" className="relative py-24 sm:py-32 lg:py-40">
       <div className="section-shell">
@@ -14,18 +25,17 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
               <div className="mb-6 flex items-center gap-3">
                 <span className="eyebrow text-acid">01</span>
                 <span className="h-px w-10 bg-white/18" />
-                <span className="eyebrow text-white/38">Proyectos seleccionados</span>
+                <span className="eyebrow text-white/38">{t.eyebrow}</span>
               </div>
               <h2 className="display-title max-w-[850px] text-[clamp(3rem,5.8vw,6rem)] font-medium">
-                Hechas para resolver
+                {t.titleLine1}
                 <br />
-                <span className="text-white/35">algo real.</span>
+                <span className="text-white/35">{t.titleLine2}</span>
               </h2>
             </div>
             <div className="max-w-[390px] lg:pb-2">
               <p className="leading-7 text-white/48">
-                Ocho herramientas nacidas de una necesidad concreta. Cada una
-                enlaza con su código, sus releases y sus instrucciones.
+                {t.intro(projects.length)}
               </p>
               <a
                 href="https://github.com/htsecurity?tab=repositories"
@@ -34,14 +44,14 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                 className="link-line mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium"
               >
                 <GitHubIcon className="size-4" />
-                Ver todos los repositorios
+                {t.allRepos}
                 <ArrowUpRight className="size-4 text-acid" />
               </a>
             </div>
           </div>
         </Reveal>
 
-        <ProjectGrid projects={projects} />
+        <ProjectGrid projects={projects} locale={locale} />
       </div>
     </section>
   );

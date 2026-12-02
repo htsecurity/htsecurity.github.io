@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   fallbackProjects,
+  getFallbackProjects,
   mergeRepositories,
   type Repository,
 } from "./projects";
@@ -61,5 +62,18 @@ describe("project repository data", () => {
     ]);
 
     expect(projects).toEqual(fallbackProjects);
+  });
+
+  it("localizes the curated copy for the English site", () => {
+    const projects = getFallbackProjects("en");
+
+    expect(projects[0]).toMatchObject({
+      slug: "header-replay",
+      headline: "Test your headers before you break production.",
+      imageAlt: "header-replay report with before-and-after screenshots",
+    });
+    expect(
+      projects.find((project) => project.slug === "cups-support-bundle")?.tags,
+    ).toContain("Privacy");
   });
 });

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Space_Grotesk } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -56,6 +56,13 @@ export const metadata: Metadata = {
     title: "htsecurity — Pequeñas apps. Grandes superpoderes.",
     description:
       "Herramientas de código abierto para macOS, PS5 y desarrolladores.",
+  },
+  alternates: {
+    canonical: "/",
+    languages: {
+      es: "/",
+      en: "/en/",
+    },
   },
   robots: {
     index: true,
