@@ -21,8 +21,9 @@ function repository(overrides: Partial<Repository>): Repository {
 
 describe("project repository data", () => {
   it("keeps the four original projects in the curated fallback", () => {
-    expect(fallbackProjects).toHaveLength(6);
+    expect(fallbackProjects).toHaveLength(7);
     expect(fallbackProjects.map((project) => project.slug)).toEqual([
+      "llm-web-guard",
       "ipp-doctor",
       "cups-support-bundle",
       "sbtfix",

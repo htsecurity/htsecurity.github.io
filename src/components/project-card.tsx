@@ -56,14 +56,21 @@ const visualStyles = {
     accent: "text-[#c7adff]",
     icon: "bg-[#b895ff] text-[#1c1328]",
   },
+  llmguard: {
+    card: "bg-[#111810]",
+    glow: "from-acid/22",
+    accent: "text-acid",
+    icon: "bg-acid text-[#15190f]",
+  },
 };
 
 type ProjectCardProps = {
   project: Project;
   index: number;
+  columnClass?: string;
 };
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project, index, columnClass }: ProjectCardProps) {
   const reduceMotion = useReducedMotion();
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -93,7 +100,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
   return (
     <Reveal
-      className={wide ? "md:col-span-7" : "md:col-span-5"}
+      className={columnClass ?? (wide ? "md:col-span-7" : "md:col-span-5")}
       delay={(index % 2) * 0.08}
     >
       <motion.article
@@ -226,7 +233,14 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
     <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-12">
       {projects.map((project, index) => (
-        <ProjectCard key={project.slug} project={project} index={index} />
+        <ProjectCard
+          key={project.slug}
+          project={project}
+          index={index}
+          columnClass={
+            projects.length === 7 && index >= 4 ? "md:col-span-4" : undefined
+          }
+        />
       ))}
     </div>
   );

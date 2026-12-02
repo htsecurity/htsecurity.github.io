@@ -37,7 +37,14 @@ export type Project = {
   imageWidth: number;
   imageHeight: number;
   icon?: string;
-  visual: "sbtfix" | "macvibe" | "htransfer" | "savelab" | "ippdoctor" | "cupsbundle";
+  visual:
+    | "sbtfix"
+    | "macvibe"
+    | "htransfer"
+    | "savelab"
+    | "ippdoctor"
+    | "cupsbundle"
+    | "llmguard";
 };
 
 type CuratedProject = Omit<Project, "stars" | "forks"> & {
@@ -46,6 +53,30 @@ type CuratedProject = Omit<Project, "stars" | "forks"> & {
 };
 
 const curatedProjects: CuratedProject[] = [
+  {
+    slug: "llm-web-guard",
+    name: "llm-web-guard",
+    shortName: "llm-web-guard",
+    eyebrow: "SEGURIDAD PARA APPS CON IA",
+    headline: "Tu app usa IA. Que no sea tu talón de Aquiles.",
+    description:
+      "CLI, GitHub Action y servidor MCP que detecta claves expuestas, prompts manipulables, salidas inseguras y endpoints de IA sin controles. Revisión opcional con Ollama o OpenRouter.",
+    repository: "https://github.com/htsecurity/llm-web-guard",
+    release: "https://github.com/htsecurity/llm-web-guard/releases/latest",
+    language: "Python",
+    license: "MIT",
+    fallbackStars: 0,
+    fallbackForks: 0,
+    platform: "CLI · MCP · GitHub Action",
+    tags: ["MCP", "OWASP LLM", "AI Security"],
+    image: "/projects/llm-web-guard-terminal.png",
+    imageAlt:
+      "llm-web-guard mostrando hallazgos y una revisión con Ollama",
+    imageWidth: 1200,
+    imageHeight: 825,
+    icon: "/projects/llm-web-guard-icon.png",
+    visual: "llmguard",
+  },
   {
     slug: "ipp-doctor",
     name: "ipp-doctor",
