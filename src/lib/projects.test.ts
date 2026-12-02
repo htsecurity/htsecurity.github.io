@@ -21,8 +21,10 @@ function repository(overrides: Partial<Repository>): Repository {
 
 describe("project repository data", () => {
   it("keeps the four original projects in the curated fallback", () => {
-    expect(fallbackProjects).toHaveLength(4);
+    expect(fallbackProjects).toHaveLength(6);
     expect(fallbackProjects.map((project) => project.slug)).toEqual([
+      "ipp-doctor",
+      "cups-support-bundle",
       "sbtfix",
       "macvibe",
       "HTransferPS5",
@@ -35,7 +37,7 @@ describe("project repository data", () => {
       repository({ stargazers_count: 42, forks_count: 7, language: "Swift" }),
     ]);
 
-    expect(projects[0]).toMatchObject({
+    expect(projects.find((project) => project.slug === "sbtfix")).toMatchObject({
       slug: "sbtfix",
       stars: 42,
       forks: 7,
@@ -48,7 +50,7 @@ describe("project repository data", () => {
       repository({ fork: true, stargazers_count: 999 }),
     ]);
 
-    expect(projects[0].stars).toBe(10);
+    expect(projects.find((project) => project.slug === "sbtfix")?.stars).toBe(10);
   });
 
   it("uses curated values when a repository is missing", () => {

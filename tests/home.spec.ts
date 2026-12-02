@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("renders the portfolio and its four original projects", async ({ page }) => {
+test("renders the portfolio and its six projects", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -12,7 +12,7 @@ test("renders the portfolio and its four original projects", async ({ page }) =>
       name: /Pequeñas apps\. Grandes superpoderes\./,
     }),
   ).toBeVisible();
-  await expect(page.locator("article[aria-labelledby]")).toHaveCount(4);
+  await expect(page.locator("article[aria-labelledby]")).toHaveCount(6);
   await expect(
     page.getByRole("link", { name: "Abrir sbtfix en GitHub" }),
   ).toHaveAttribute("href", "https://github.com/htsecurity/sbtfix");

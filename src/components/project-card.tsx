@@ -44,6 +44,18 @@ const visualStyles = {
     accent: "text-[#ffae7d]",
     icon: "bg-[#ffae7d] text-[#2a170e]",
   },
+  ippdoctor: {
+    card: "bg-[#141810]",
+    glow: "from-acid/18",
+    accent: "text-acid",
+    icon: "bg-acid text-[#15190f]",
+  },
+  cupsbundle: {
+    card: "bg-[#17131f]",
+    glow: "from-violet/24",
+    accent: "text-[#c7adff]",
+    icon: "bg-[#b895ff] text-[#1c1328]",
+  },
 };
 
 type ProjectCardProps = {
@@ -187,24 +199,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               <Image
                 src={project.image}
                 alt=""
-                width={
-                  project.visual === "htransfer"
-                    ? 1440
-                    : project.visual === "savelab"
-                      ? 2560
-                      : project.visual === "sbtfix"
-                        ? 600
-                        : 904
-                }
-                height={
-                  project.visual === "htransfer"
-                    ? 900
-                    : project.visual === "savelab"
-                      ? 1600
-                      : project.visual === "sbtfix"
-                        ? 666
-                        : 1438
-                }
+                width={project.imageWidth}
+                height={project.imageHeight}
                 sizes={wide ? "(max-width: 768px) 90vw, 52vw" : "(max-width: 768px) 90vw, 38vw"}
                 className="card-image relative h-full w-full object-contain p-3"
               />

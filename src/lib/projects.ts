@@ -34,8 +34,10 @@ export type Project = {
   tags: string[];
   image: string;
   imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
   icon?: string;
-  visual: "sbtfix" | "macvibe" | "htransfer" | "savelab";
+  visual: "sbtfix" | "macvibe" | "htransfer" | "savelab" | "ippdoctor" | "cupsbundle";
 };
 
 type CuratedProject = Omit<Project, "stars" | "forks"> & {
@@ -44,6 +46,54 @@ type CuratedProject = Omit<Project, "stars" | "forks"> & {
 };
 
 const curatedProjects: CuratedProject[] = [
+  {
+    slug: "ipp-doctor",
+    name: "ipp-doctor",
+    shortName: "ipp-doctor",
+    eyebrow: "IMPRESIÓN SIN MISTERIOS",
+    headline: "Tu impresora no imprime. Averigua por qué.",
+    description:
+      "Diagnóstico IPP de solo lectura para Linux y macOS. Revisa DNS, conexión, formatos driverless, cola y consumibles, y te explica el siguiente paso. Sin root.",
+    repository: "https://github.com/htsecurity/ipp-doctor",
+    release: "https://github.com/htsecurity/ipp-doctor/releases/latest",
+    language: "Python",
+    license: "MIT",
+    fallbackStars: 0,
+    fallbackForks: 0,
+    platform: "Linux · macOS",
+    tags: ["Python", "CUPS", "IPP"],
+    image: "/projects/ipp-doctor-terminal.png",
+    imageAlt:
+      "Salida de ipp-doctor con un diagnóstico IPP correcto y recomendaciones",
+    imageWidth: 1200,
+    imageHeight: 825,
+    icon: "/projects/ipp-doctor-icon.png",
+    visual: "ippdoctor",
+  },
+  {
+    slug: "cups-support-bundle",
+    name: "cups-support-bundle",
+    shortName: "Support Bundle",
+    eyebrow: "SOPORTE SIN EXPONERTE",
+    headline: "Un informe de CUPS. Sin datos de más.",
+    description:
+      "Recopila diagnóstico de CUPS en un archivo comprimido y sustituye IPs, hostnames, credenciales y otros datos privados antes de compartirlo.",
+    repository: "https://github.com/htsecurity/cups-support-bundle",
+    release: "https://github.com/htsecurity/cups-support-bundle/releases/latest",
+    language: "Python",
+    license: "MIT",
+    fallbackStars: 0,
+    fallbackForks: 0,
+    platform: "Linux · macOS",
+    tags: ["Python", "CUPS", "Privacidad"],
+    image: "/projects/cups-support-bundle-terminal.png",
+    imageAlt:
+      "Terminal creando un archivo de soporte de CUPS saneado",
+    imageWidth: 1200,
+    imageHeight: 825,
+    icon: "/projects/cups-support-bundle-icon.png",
+    visual: "cupsbundle",
+  },
   {
     slug: "sbtfix",
     name: "sbtfix",
@@ -63,6 +113,8 @@ const curatedProjects: CuratedProject[] = [
     image: "/projects/sbtfix-panel.png",
     imageAlt:
       "Panel de sbtfix controlando el modo ambiente de unos auriculares Sony",
+    imageWidth: 600,
+    imageHeight: 666,
     visual: "sbtfix",
   },
   {
@@ -84,6 +136,8 @@ const curatedProjects: CuratedProject[] = [
     image: "/projects/macvibe-panel.png",
     imageAlt:
       "Panel de MacVibe mostrando dos agentes trabajando y el estado de la batería",
+    imageWidth: 904,
+    imageHeight: 1438,
     icon: "/projects/macvibe-icon.png",
     visual: "macvibe",
   },
@@ -106,6 +160,8 @@ const curatedProjects: CuratedProject[] = [
     image: "/projects/htransfer-home.png",
     imageAlt:
       "Biblioteca de HTransferPS5 con una copia de seguridad de demostración",
+    imageWidth: 1440,
+    imageHeight: 900,
     icon: "/projects/htransfer-icon.png",
     visual: "htransfer",
   },
@@ -128,6 +184,8 @@ const curatedProjects: CuratedProject[] = [
     image: "/projects/save-lab-overview.png",
     imageAlt:
       "Vista general de GTA VI Save Lab con datos ficticios de una partida",
+    imageWidth: 2560,
+    imageHeight: 1600,
     icon: "/projects/save-lab-icon.png",
     visual: "savelab",
   },
