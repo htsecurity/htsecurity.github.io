@@ -1,0 +1,194 @@
+import { cacheLife } from "next/cache";
+import { z } from "zod";
+
+const repositorySchema = z.object({
+  name: z.string(),
+  html_url: z.url(),
+  description: z.string().nullable(),
+  fork: z.boolean(),
+  stargazers_count: z.number().int().nonnegative(),
+  forks_count: z.number().int().nonnegative(),
+  language: z.string().nullable(),
+  license: z
+    .object({
+      spdx_id: z.string(),
+    })
+    .nullable(),
+});
+
+export type Repository = z.infer<typeof repositorySchema>;
+
+export type Project = {
+  slug: string;
+  name: string;
+  shortName: string;
+  eyebrow: string;
+  headline: string;
+  description: string;
+  repository: string;
+  release: string;
+  language: string;
+  license: string;
+  stars: number;
+  forks: number;
+  platform: string;
+  tags: string[];
+  image: string;
+  imageAlt: string;
+  icon?: string;
+  visual: "sbtfix" | "macvibe" | "htransfer" | "savelab";
+};
+
+type CuratedProject = Omit<Project, "stars" | "forks"> & {
+  fallbackStars: number;
+  fallbackForks: number;
+};
+
+const curatedProjects: CuratedProject[] = [
+  {
+    slug: "sbtfix",
+    name: "sbtfix",
+    shortName: "sbtfix",
+    eyebrow: "SONIDO SIN ATADURAS",
+    headline: "Tus Sony, por fin entendidos con tu Mac.",
+    description:
+      "Cambia entre cancelación y modo ambiente, ajusta el sonido y consulta la batería desde la barra de menús. Sin móvil y sin procesos en segundo plano.",
+    repository: "https://github.com/htsecurity/sbtfix",
+    release: "https://github.com/htsecurity/sbtfix/releases/latest",
+    language: "Swift",
+    license: "MIT",
+    fallbackStars: 10,
+    fallbackForks: 4,
+    platform: "macOS 14+",
+    tags: ["SwiftUI", "Bluetooth", "Menu bar"],
+    image: "/projects/sbtfix-panel.png",
+    imageAlt:
+      "Panel de sbtfix controlando el modo ambiente de unos auriculares Sony",
+    visual: "sbtfix",
+  },
+  {
+    slug: "macvibe",
+    name: "macvibe",
+    shortName: "MacVibe",
+    eyebrow: "AGENTES QUE NO SE DUERMEN",
+    headline: "Cierra la tapa. Ellos siguen trabajando.",
+    description:
+      "Mantiene tu MacBook despierto con la tapa cerrada mientras tus agentes de IA trabajan, con protección de batería, temperatura y apagado automático.",
+    repository: "https://github.com/htsecurity/macvibe",
+    release: "https://github.com/htsecurity/macvibe/releases/latest",
+    language: "Shell",
+    license: "MIT",
+    fallbackStars: 2,
+    fallbackForks: 0,
+    platform: "macOS 26+",
+    tags: ["Liquid Glass", "CLI", "AI agents"],
+    image: "/projects/macvibe-panel.png",
+    imageAlt:
+      "Panel de MacVibe mostrando dos agentes trabajando y el estado de la batería",
+    icon: "/projects/macvibe-icon.png",
+    visual: "macvibe",
+  },
+  {
+    slug: "HTransferPS5",
+    name: "HTransferPS5",
+    shortName: "HTransfer",
+    eyebrow: "COPIAS CON PRUEBAS",
+    headline: "Tus partidas de PS5, a salvo y verificadas.",
+    description:
+      "Importa descargas de GarlicTransfer, conserva varias versiones, comprueba cada archivo con SHA-256 y exporta una copia cuando la necesites.",
+    repository: "https://github.com/htsecurity/HTransferPS5",
+    release: "https://github.com/htsecurity/HTransferPS5/releases/latest",
+    language: "JavaScript",
+    license: "GPL-3.0",
+    fallbackStars: 0,
+    fallbackForks: 0,
+    platform: "macOS · Windows · Linux",
+    tags: ["Electron", "SHA-256", "Local first"],
+    image: "/projects/htransfer-home.png",
+    imageAlt:
+      "Biblioteca de HTransferPS5 con una copia de seguridad de demostración",
+    icon: "/projects/htransfer-icon.png",
+    visual: "htransfer",
+  },
+  {
+    slug: "GTA-VI-Save-Lab",
+    name: "GTA-VI-Save-Lab",
+    shortName: "Save Lab",
+    eyebrow: "EXPERIMENTA SIN MIEDO",
+    headline: "Tu partida. Tus reglas. El original intacto.",
+    description:
+      "Edita dinero, personajes, estadísticas y partes del 100% en partidas descifradas de GTA VI. Cada cambio se guarda en una copia nueva y se verifica.",
+    repository: "https://github.com/htsecurity/GTA-VI-Save-Lab",
+    release: "https://github.com/htsecurity/GTA-VI-Save-Lab/releases/latest",
+    language: "Python",
+    license: "GPL-3.0",
+    fallbackStars: 2,
+    fallbackForks: 0,
+    platform: "macOS · Windows · Linux",
+    tags: ["Python", "Desktop", "Story mode"],
+    image: "/projects/save-lab-overview.png",
+    imageAlt:
+      "Vista general de GTA VI Save Lab con datos ficticios de una partida",
+    icon: "/projects/save-lab-icon.png",
+    visual: "savelab",
+  },
+];
+
+function toProject(project: CuratedProject): Project {
+  const { fallbackStars, fallbackForks, ...rest } = project;
+  return {
+    ...rest,
+    stars: fallbackStars,
+    forks: fallbackForks,
+  };
+}
+
+export function mergeRepositories(repositories: Repository[]): Project[] {
+  return curatedProjects.map((project) => {
+    const live = repositories.find(
+      (repository) =>
+        repository.name.toLowerCase() === project.slug.toLowerCase() &&
+        !repository.fork,
+    );
+
+    if (!live) return toProject(project);
+
+    return {
+      ...toProject(project),
+      stars: live.stargazers_count,
+      forks: live.forks_count,
+      language: live.language ?? project.language,
+      license:
+        live.license?.spdx_id && live.license.spdx_id !== "NOASSERTION"
+          ? live.license.spdx_id
+          : project.license,
+    };
+  });
+}
+
+export const fallbackProjects = curatedProjects.map(toProject);
+
+export async function getProjects(): Promise<Project[]> {
+  "use cache";
+  cacheLife("hours");
+
+  try {
+    const response = await fetch(
+      "https://api.github.com/users/htsecurity/repos?per_page=100&sort=updated",
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+          "User-Agent": "htsecurity-portfolio",
+        },
+      },
+    );
+
+    if (!response.ok) return fallbackProjects;
+
+    const repositories = z.array(repositorySchema).parse(await response.json());
+    return mergeRepositories(repositories);
+  } catch {
+    return fallbackProjects;
+  }
+}

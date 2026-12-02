@@ -1,0 +1,22 @@
+# htsecurity portfolio
+
+A responsive Spanish portfolio for the original projects by
+[htsecurity](https://github.com/htsecurity): sbtfix, MacVibe, HTransferPS5 and
+GTA VI Save Lab.
+
+## Stack
+
+- Next.js 16 App Router and React 19
+- TypeScript strict
+- Tailwind CSS 4
+- Motion for entrances, scroll progress and pointer interactions
+- GitHub REST API with Zod validation, hourly caching and curated fallbacks
+
+## Development
+
+See [RUN.md](RUN.md). The home page is in `src/app/page.tsx`; the project
+catalogue and GitHub integration are in `src/lib/projects.ts`.
+
+The interface uses real screenshots from each project. Tests cover repository
+merging, page rendering, mobile navigation and horizontal overflow at 375,
+768 and 1440 px.

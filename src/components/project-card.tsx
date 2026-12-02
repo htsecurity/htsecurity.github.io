@@ -1,0 +1,237 @@
+"use client";
+
+import Image from "next/image";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import type { MouseEvent } from "react";
+import {
+  ArrowUpRight,
+  Download,
+  GitFork,
+  Headphones,
+  Star,
+} from "lucide-react";
+import type { Project } from "@/lib/projects";
+import { Reveal } from "./reveal";
+
+const visualStyles = {
+  sbtfix: {
+    card: "bg-[#17131f]",
+    glow: "from-violet/24",
+    accent: "text-[#c7adff]",
+    icon: "bg-[#b895ff] text-[#1c1328]",
+  },
+  macvibe: {
+    card: "bg-[#141810]",
+    glow: "from-acid/18",
+    accent: "text-acid",
+    icon: "bg-acid text-[#15190f]",
+  },
+  htransfer: {
+    card: "bg-[#10171c]",
+    glow: "from-[#64c7ff]/20",
+    accent: "text-[#8dd6ff]",
+    icon: "bg-[#8dd6ff] text-[#10202a]",
+  },
+  savelab: {
+    card: "bg-[#1b1412]",
+    glow: "from-[#ff9d66]/18",
+    accent: "text-[#ffae7d]",
+    icon: "bg-[#ffae7d] text-[#2a170e]",
+  },
+};
+
+type ProjectCardProps = {
+  project: Project;
+  index: number;
+};
+
+export function ProjectCard({ project, index }: ProjectCardProps) {
+  const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { stiffness: 130, damping: 24 });
+  const smoothY = useSpring(pointerY, { stiffness: 130, damping: 24 });
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-2.5, 2.5]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [2, -2]);
+  const style = visualStyles[project.visual];
+  const wide = index === 0 || index === 3;
+
+  function handleMove(event: MouseEvent<HTMLElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    event.currentTarget.style.setProperty("--mx", `${x}px`);
+    event.currentTarget.style.setProperty("--my", `${y}px`);
+
+    if (reduceMotion || window.matchMedia("(pointer: coarse)").matches) return;
+    pointerX.set(x / bounds.width - 0.5);
+    pointerY.set(y / bounds.height - 0.5);
+  }
+
+  function reset() {
+    pointerX.set(0);
+    pointerY.set(0);
+  }
+
+  return (
+    <Reveal
+      className={wide ? "md:col-span-7" : "md:col-span-5"}
+      delay={(index % 2) * 0.08}
+    >
+      <motion.article
+        onMouseMove={handleMove}
+        onMouseLeave={reset}
+        style={reduceMotion ? undefined : { rotateX, rotateY }}
+        className={`bento-card group relative overflow-hidden rounded-[30px] ${style.card}`}
+        aria-labelledby={`${project.slug}-title`}
+      >
+        <div
+          aria-hidden="true"
+          className={`absolute -top-32 -right-24 -z-10 size-96 rounded-full bg-gradient-to-br ${style.glow} to-transparent blur-3xl`}
+        />
+
+        <div className="relative z-10 flex h-full flex-col p-6 sm:p-8">
+          <div className="flex items-start justify-between gap-5">
+            <div className="flex items-center gap-3">
+              {project.icon ? (
+                <Image
+                  src={project.icon}
+                  alt=""
+                  width={52}
+                  height={52}
+                  className="size-[52px] rounded-[15px] shadow-lg"
+                />
+              ) : (
+                <span
+                  className={`grid size-[52px] place-items-center rounded-[15px] ${style.icon}`}
+                >
+                  <Headphones className="size-6" strokeWidth={1.8} />
+                </span>
+              )}
+              <div>
+                <p className="font-medium tracking-[-0.025em]">
+                  {project.shortName}
+                </p>
+                <p className="eyebrow mt-1.5 text-[0.56rem] text-white/35">
+                  {project.platform}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={project.repository}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Abrir ${project.name} en GitHub`}
+              className="grid size-11 shrink-0 place-items-center rounded-full border border-white/12 bg-black/10 transition-colors hover:border-white/30 hover:bg-white/10"
+            >
+              <ArrowUpRight className="size-[18px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+
+          <div className="mt-8 max-w-[590px]">
+            <p className={`eyebrow ${style.accent}`}>{project.eyebrow}</p>
+            <h3
+              id={`${project.slug}-title`}
+              className="mt-4 text-[clamp(2rem,3.2vw,3.4rem)] leading-[1.02] font-medium tracking-[-0.055em]"
+            >
+              <a
+                href={project.repository}
+                target="_blank"
+                rel="noreferrer"
+                className="link-line"
+              >
+                {project.headline}
+              </a>
+            </h3>
+            <p className="mt-5 max-w-[540px] text-[0.94rem] leading-6 text-white/52">
+              {project.description}
+            </p>
+          </div>
+
+          <div className="relative z-20 mt-8 flex flex-wrap items-end justify-between gap-4">
+            <div className="flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-white/10 bg-black/15 px-3 py-1.5 font-mono text-[0.61rem] tracking-wide text-white/52 uppercase"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div className="flex items-center gap-4 text-xs text-white/45">
+              <span className="flex items-center gap-1.5" title="Estrellas">
+                <Star className="size-3.5" />
+                {project.stars}
+              </span>
+              <span className="flex items-center gap-1.5" title="Forks">
+                <GitFork className="size-3.5" />
+                {project.forks}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-auto pt-7">
+            <div className="relative aspect-[16/11] overflow-hidden rounded-[22px] border border-white/10 bg-black/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+              <div
+                aria-hidden="true"
+                className={`absolute inset-0 bg-gradient-to-br ${style.glow} to-transparent opacity-45`}
+              />
+              <Image
+                src={project.image}
+                alt=""
+                width={
+                  project.visual === "htransfer"
+                    ? 1440
+                    : project.visual === "savelab"
+                      ? 2560
+                      : project.visual === "sbtfix"
+                        ? 600
+                        : 904
+                }
+                height={
+                  project.visual === "htransfer"
+                    ? 900
+                    : project.visual === "savelab"
+                      ? 1600
+                      : project.visual === "sbtfix"
+                        ? 666
+                        : 1438
+                }
+                sizes={wide ? "(max-width: 768px) 90vw, 52vw" : "(max-width: 768px) 90vw, 38vw"}
+                className="card-image relative h-full w-full object-contain p-3"
+              />
+            </div>
+          </div>
+        </div>
+
+        <a
+          href={project.release}
+          target="_blank"
+          rel="noreferrer"
+          className="absolute right-10 bottom-10 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-[#11130f] shadow-xl transition-[opacity,transform] duration-300 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:focus-visible:translate-y-0 md:focus-visible:opacity-100 sm:right-12 sm:bottom-12"
+        >
+          <Download className="size-3.5" />
+          Descargar
+        </a>
+      </motion.article>
+    </Reveal>
+  );
+}
+
+export function ProjectGrid({ projects }: { projects: Project[] }) {
+  return (
+    <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-12">
+      {projects.map((project, index) => (
+        <ProjectCard key={project.slug} project={project} index={index} />
+      ))}
+    </div>
+  );
+}
