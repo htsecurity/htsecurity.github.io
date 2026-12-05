@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("renders the portfolio and its eight projects", async ({ page }) => {
+test("renders the portfolio and its nine projects", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -12,7 +12,7 @@ test("renders the portfolio and its eight projects", async ({ page }) => {
       name: /Pequeñas apps\. Grandes superpoderes\./,
     }),
   ).toBeVisible();
-  await expect(page.locator("article[aria-labelledby]")).toHaveCount(8);
+  await expect(page.locator("article[aria-labelledby]")).toHaveCount(9);
   await expect(
     page.getByRole("link", { name: "Abrir sbtfix en GitHub" }),
   ).toHaveAttribute("href", "https://github.com/htsecurity/sbtfix");
@@ -22,60 +22,82 @@ test("renders the portfolio and its eight projects", async ({ page }) => {
     "href",
     "https://github.com/htsecurity/GTA-VI-Save-Lab",
   );
+
+  // freevibe has no release files: its main button opens the install steps.
+  const freevibe = page.locator('article[aria-labelledby="freevibe-title"]');
+  await expect(freevibe.getByRole("link", { name: "Instalar" })).toHaveAttribute(
+    "href",
+    "https://github.com/htsecurity/freevibe#get-started",
+  );
+  await expect(freevibe.getByRole("link", { name: "Descargar" })).toHaveCount(0);
+  await expect(
+    page
+      .locator('article[aria-labelledby="sbtfix-title"]')
+      .getByRole("link", { name: "Descargar" }),
+  ).toHaveAttribute("href", "https://github.com/htsecurity/sbtfix/releases/latest");
   expect(pageErrors).toEqual([]);
 });
 
-test("renders the English site and switches back to Spanish", async ({
-  page,
-}) => {
-  const pageErrors: string[] = [];
-  page.on("pageerror", (error) => pageErrors.push(error.message));
+test.describe("English site in an English browser", () => {
+  test.use({ locale: "en-US" });
 
-  await page.goto("/en/");
+  test("renders the English site and switches back to Spanish", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(
-    page.getByRole("heading", {
-      level: 1,
-      name: /Small apps\. Big superpowers\./,
-    }),
-  ).toBeVisible();
-  await expect(page.locator("article[aria-labelledby]")).toHaveCount(8);
-  await expect(
-    page.getByRole("link", { name: "Open sbtfix on GitHub" }),
-  ).toHaveAttribute("href", "https://github.com/htsecurity/sbtfix");
+    await page.goto("/en/");
 
-  await page.getByRole("link", { name: "Cambiar a español" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: /Small apps\. Big superpowers\./,
+      }),
+    ).toBeVisible();
+    await expect(page.locator("article[aria-labelledby]")).toHaveCount(9);
+    await expect(
+      page.getByRole("link", { name: "Open sbtfix on GitHub" }),
+    ).toHaveAttribute("href", "https://github.com/htsecurity/sbtfix");
+    await expect(
+      page
+        .locator('article[aria-labelledby="freevibe-title"]')
+        .getByRole("link", { name: "Install" }),
+    ).toHaveAttribute("href", "https://github.com/htsecurity/freevibe#get-started");
 
-  await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator("html")).toHaveAttribute("lang", "es");
-  await expect(
-    page.getByRole("heading", {
-      level: 1,
-      name: /Pequeñas apps\. Grandes superpoderes\./,
-    }),
-  ).toBeVisible();
-  expect(pageErrors).toEqual([]);
-});
+    await page.getByRole("link", { name: "Cambiar a español" }).click();
 
-test("switches language from the English mobile menu", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/en/");
-
-  await page.getByRole("button", { name: "Open menu" }).click();
-  const navigation = page.getByRole("navigation", {
-    name: "Mobile navigation",
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: /Pequeñas apps\. Grandes superpoderes\./,
+      }),
+    ).toBeVisible();
+    expect(pageErrors).toEqual([]);
   });
-  await expect(
-    navigation.getByRole("link", { name: "Projects" }),
-  ).toBeVisible();
 
-  await page.getByRole("link", { name: "Cambiar a español" }).click();
+  test("switches language from the English mobile menu", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/en/");
 
-  await expect(page.locator("html")).toHaveAttribute("lang", "es");
-  await expect(
-    page.getByRole("button", { name: "Abrir menú" }),
-  ).toBeVisible();
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const navigation = page.getByRole("navigation", {
+      name: "Mobile navigation",
+    });
+    await expect(
+      navigation.getByRole("link", { name: "Projects" }),
+    ).toBeVisible();
+
+    await page.getByRole("link", { name: "Cambiar a español" }).click();
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await expect(
+      page.getByRole("button", { name: "Abrir menú" }),
+    ).toBeVisible();
+  });
 });
 
 test("opens and closes the mobile navigation", async ({ page }) => {

@@ -8,19 +8,47 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import type { MouseEvent } from "react";
+import { Fragment, type MouseEvent } from "react";
 import {
   ArrowUpRight,
   Download,
   GitFork,
   Headphones,
   Star,
+  Terminal,
 } from "lucide-react";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
 import { Reveal } from "./reveal";
 
+const PLATFORM_SEPARATOR = " · ";
+
+// Keeps each "·" with the segment before it, so a narrow card wraps the
+// platform line after a separator instead of starting a line with one.
+function PlatformLine({ platform }: { platform: string }) {
+  const segments = platform.split(PLATFORM_SEPARATOR);
+
+  return segments.map((segment, index) => {
+    const isLast = index === segments.length - 1;
+    return (
+      <Fragment key={`${index}-${segment}`}>
+        <span className="whitespace-nowrap">
+          {isLast ? segment : `${segment} ·`}
+        </span>
+        {!isLast && " "}
+      </Fragment>
+    );
+  });
+}
+
 const visualStyles = {
+  // Two-tone like freevibe's own mark: lime copy over a violet glow.
+  freevibe: {
+    card: "bg-ink-raised",
+    glow: "from-violet/22",
+    accent: "text-acid",
+    icon: "bg-acid text-ink",
+  },
   sbtfix: {
     card: "bg-[#17131f]",
     glow: "from-violet/24",
@@ -94,6 +122,8 @@ export function ProjectCard({
   const rotateX = useTransform(smoothY, [-0.5, 0.5], [2, -2]);
   const style = visualStyles[project.visual];
   const wide = index === 0 || index === 3;
+  const ActionIcon = project.action === "install" ? Terminal : Download;
+  const actionLabel = project.action === "install" ? t.install : t.download;
 
   function handleMove(event: MouseEvent<HTMLElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -152,7 +182,7 @@ export function ProjectCard({
                   {project.shortName}
                 </p>
                 <p className="eyebrow mt-1.5 text-[0.56rem] text-white/35">
-                  {project.platform}
+                  <PlatformLine platform={project.platform} />
                 </p>
               </div>
             </div>
@@ -235,8 +265,8 @@ export function ProjectCard({
           rel="noreferrer"
           className="absolute right-10 bottom-10 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-[#11130f] shadow-xl transition-[opacity,transform] duration-300 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:focus-visible:translate-y-0 md:focus-visible:opacity-100 sm:right-12 sm:bottom-12"
         >
-          <Download className="size-3.5" />
-          {t.download}
+          <ActionIcon aria-hidden="true" className="size-3.5" />
+          {actionLabel}
         </a>
       </motion.article>
     </Reveal>
@@ -248,7 +278,36 @@ type ProjectGridProps = {
   locale?: Locale;
 };
 
+// Column spans for catalogue sizes that the default 7/5 · 5/7 rhythm leaves
+// uneven. Nine cards: 7/5 · 5/7 · 4/4/4 · 7/5 on wide screens. Below xl a
+// 5- or 4-column card is too narrow for the headline, so tablets and small
+// laptops get the newest project full width and then even pairs.
+const gridLayouts: Partial<Record<number, readonly string[]>> = {
+  7: [
+    "md:col-span-7",
+    "md:col-span-5",
+    "md:col-span-5",
+    "md:col-span-7",
+    "md:col-span-4",
+    "md:col-span-4",
+    "md:col-span-4",
+  ],
+  9: [
+    "md:col-span-12 xl:col-span-7",
+    "md:col-span-6 xl:col-span-5",
+    "md:col-span-6 xl:col-span-5",
+    "md:col-span-6 xl:col-span-7",
+    "md:col-span-6 xl:col-span-4",
+    "md:col-span-6 xl:col-span-4",
+    "md:col-span-6 xl:col-span-4",
+    "md:col-span-6 xl:col-span-7",
+    "md:col-span-6 xl:col-span-5",
+  ],
+};
+
 export function ProjectGrid({ projects, locale = "es" }: ProjectGridProps) {
+  const layout = gridLayouts[projects.length];
+
   return (
     <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-12">
       {projects.map((project, index) => (
@@ -257,9 +316,7 @@ export function ProjectGrid({ projects, locale = "es" }: ProjectGridProps) {
           project={project}
           index={index}
           locale={locale}
-          columnClass={
-            projects.length === 7 && index >= 4 ? "md:col-span-4" : undefined
-          }
+          columnClass={layout?.[index]}
         />
       ))}
     </div>

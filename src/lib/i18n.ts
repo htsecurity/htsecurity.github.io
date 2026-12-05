@@ -53,6 +53,7 @@ const es = {
     stars: "Estrellas",
     forks: "Forks",
     download: "Descargar",
+    install: "Instalar",
   },
   philosophy: {
     eyebrow: "Manifiesto",
@@ -157,6 +158,7 @@ const en: Dictionary = {
     stars: "Stars",
     forks: "Forks",
     download: "Download",
+    install: "Install",
   },
   philosophy: {
     eyebrow: "Manifesto",

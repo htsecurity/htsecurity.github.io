@@ -21,9 +21,10 @@ function repository(overrides: Partial<Repository>): Repository {
 }
 
 describe("project repository data", () => {
-  it("keeps the four original projects in the curated fallback", () => {
-    expect(fallbackProjects).toHaveLength(8);
+  it("keeps the nine original projects in the curated fallback", () => {
+    expect(fallbackProjects).toHaveLength(9);
     expect(fallbackProjects.map((project) => project.slug)).toEqual([
+      "freevibe",
       "header-replay",
       "llm-web-guard",
       "ipp-doctor",
@@ -64,10 +65,47 @@ describe("project repository data", () => {
     expect(projects).toEqual(fallbackProjects);
   });
 
+  it("keeps the freevibe card copy in Spanish for the Spanish site", () => {
+    const projects = getFallbackProjects("es");
+
+    expect(projects[0]).toMatchObject({
+      slug: "freevibe",
+      eyebrow: "TODAS LAS IA GRATIS, UN PROGRAMA",
+      headline: "Todas las IA gratis para programar, en un solo programa.",
+      platform: "CLI · Agente de código · 10 fuentes de IA",
+      tags: ["IA gratis", "Agente de código", "Vibecoding"],
+    });
+  });
+
+  it("sends freevibe's main button to the install steps, not a release", () => {
+    for (const locale of ["es", "en"] as const) {
+      const freevibe = getFallbackProjects(locale)[0];
+
+      expect(freevibe).toMatchObject({
+        slug: "freevibe",
+        action: "install",
+        release: "https://github.com/htsecurity/freevibe#get-started",
+      });
+      expect(freevibe.release).not.toContain("/releases");
+    }
+    expect(
+      getFallbackProjects("es").filter((project) => project.action),
+    ).toHaveLength(1);
+  });
+
   it("localizes the curated copy for the English site", () => {
     const projects = getFallbackProjects("en");
 
     expect(projects[0]).toMatchObject({
+      slug: "freevibe",
+      eyebrow: "EVERY FREE AI, ONE PROGRAM",
+      headline: "Every free AI for coding, in one program.",
+      platform: "CLI · Coding agent · 10 AI sources",
+      tags: ["Free AI", "Coding agent", "Vibecoding"],
+    });
+    expect(
+      projects.find((project) => project.slug === "header-replay"),
+    ).toMatchObject({
       slug: "header-replay",
       headline: "Test your headers before you break production.",
       imageAlt: "header-replay report with before-and-after screenshots",

@@ -26,7 +26,11 @@ export type Project = {
   headline: string;
   description: string;
   repository: string;
+  /** Target of the card's main button: the latest release, or the install
+   * instructions for a project without release downloads. */
   release: string;
+  /** "install" labels the main button for a project installed from source. */
+  action?: "install";
   language: string;
   license: string;
   stars: number;
@@ -39,6 +43,7 @@ export type Project = {
   imageHeight: number;
   icon?: string;
   visual:
+    | "freevibe"
     | "sbtfix"
     | "macvibe"
     | "htransfer"
@@ -55,6 +60,32 @@ type CuratedProject = Omit<Project, "stars" | "forks"> & {
 };
 
 const curatedProjects: CuratedProject[] = [
+  {
+    slug: "freevibe",
+    name: "freevibe",
+    shortName: "freevibe",
+    eyebrow: "TODAS LAS IA GRATIS, UN PROGRAMA",
+    headline: "Todas las IA gratis para programar, en un solo programa.",
+    description:
+      "Gemini, Groq, NVIDIA, Kilo, OpenRouter y la IA de tu ordenador, juntas en una sola app de terminal. Pides lo que quieres y programa con una IA disponible. Si se agota un límite, cambia de IA. Te enseña cuánto uso gratis te queda cuando el proveedor publica esa cifra. Empieza con Kilo sin clave.",
+    repository: "https://github.com/htsecurity/freevibe",
+    // freevibe installs with npx/npm from GitHub and has no release files.
+    release: "https://github.com/htsecurity/freevibe#get-started",
+    action: "install",
+    language: "TypeScript",
+    license: "MIT",
+    fallbackStars: 0,
+    fallbackForks: 0,
+    platform: "CLI · Agente de código · 10 fuentes de IA",
+    tags: ["IA gratis", "Agente de código", "Vibecoding"],
+    image: "/projects/freevibe-dashboard.png",
+    imageAlt:
+      "Panel de freevibe con una respuesta de un modelo gratis y la lista de proveedores",
+    imageWidth: 1200,
+    imageHeight: 825,
+    icon: "/projects/freevibe-icon.png",
+    visual: "freevibe",
+  },
   {
     slug: "header-replay",
     name: "header-replay",
@@ -252,9 +283,19 @@ type ProjectCopy = Pick<
   Project,
   "eyebrow" | "headline" | "description" | "imageAlt"
 > &
-  Partial<Pick<Project, "tags">>;
+  Partial<Pick<Project, "tags" | "platform">>;
 
 const englishCopy: Record<string, ProjectCopy> = {
+  freevibe: {
+    eyebrow: "EVERY FREE AI, ONE PROGRAM",
+    headline: "Every free AI for coding, in one program.",
+    description:
+      "Gemini, Groq, NVIDIA, Kilo, OpenRouter and the AI on your own computer, together in one terminal app. Ask for what you want and it codes with an available AI. If a limit runs out, it switches. It shows how much free use you have left when the provider publishes that number. Start with Kilo without a key.",
+    imageAlt:
+      "freevibe dashboard with an answer from a free model and the provider list",
+    platform: "CLI · Coding agent · 10 AI sources",
+    tags: ["Free AI", "Coding agent", "Vibecoding"],
+  },
   "header-replay": {
     eyebrow: "SECURITY WITHOUT SURPRISES",
     headline: "Test your headers before you break production.",

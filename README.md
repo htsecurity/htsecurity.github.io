@@ -1,8 +1,9 @@
 # htsecurity portfolio
 
-A responsive Spanish portfolio for the original projects by
-[htsecurity](https://github.com/htsecurity): header-replay, llm-web-guard,
-ipp-doctor, cups-support-bundle, sbtfix, MacVibe, HTransferPS5 and GTA VI Save Lab.
+A responsive portfolio in Spanish (`/`) and English (`/en/`) for the original
+projects by [htsecurity](https://github.com/htsecurity): freevibe (every free AI
+for coding, in one program), header-replay, llm-web-guard, ipp-doctor,
+cups-support-bundle, sbtfix, MacVibe, HTransferPS5 and GTA VI Save Lab.
 
 ## Stack
 
