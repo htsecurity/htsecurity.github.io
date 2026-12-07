@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Space_Grotesk } from "next/font/google";
+import { DM_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "../globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space",
+const atkinson = localFont({
+  src: [
+    { path: "../fonts/atkinson-hyperlegible-next-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/atkinson-hyperlegible-next-latin-800-normal.woff2", weight: "800", style: "normal" },
+  ],
+  variable: "--font-atkinson",
   display: "swap",
 });
 
@@ -78,7 +83,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#080908",
+  themeColor: "#08122b",
   colorScheme: "dark",
 };
 
@@ -88,7 +93,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${spaceGrotesk.variable} ${dmMono.variable}`}>
+    <html lang="es" className={`${atkinson.variable} ${dmMono.variable}`}>
       <body>{children}</body>
     </html>
   );

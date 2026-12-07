@@ -66,10 +66,10 @@ const visualStyles = {
     icon: "bg-[#b895ff] text-[#1c1328]",
   },
   macvibe: {
-    card: "bg-[#141810]",
-    glow: "from-acid/18",
-    accent: "text-acid",
-    icon: "bg-acid text-[#15190f]",
+    card: "bg-[#13204a]",
+    glow: "from-signal/18",
+    accent: "text-signal",
+    icon: "bg-signal text-[#0e1b3d]",
   },
   htransfer: {
     card: "bg-[#10171c]",
@@ -84,10 +84,10 @@ const visualStyles = {
     icon: "bg-[#ffae7d] text-[#2a170e]",
   },
   ippdoctor: {
-    card: "bg-[#141810]",
-    glow: "from-acid/18",
-    accent: "text-acid",
-    icon: "bg-acid text-[#15190f]",
+    card: "bg-[#13204a]",
+    glow: "from-signal/18",
+    accent: "text-signal",
+    icon: "bg-signal text-[#0e1b3d]",
   },
   cupsbundle: {
     card: "bg-[#17131f]",
@@ -96,10 +96,10 @@ const visualStyles = {
     icon: "bg-[#b895ff] text-[#1c1328]",
   },
   llmguard: {
-    card: "bg-[#111810]",
-    glow: "from-acid/22",
-    accent: "text-acid",
-    icon: "bg-acid text-[#15190f]",
+    card: "bg-[#13204a]",
+    glow: "from-signal/22",
+    accent: "text-signal",
+    icon: "bg-signal text-[#0e1b3d]",
   },
   headerreplay: {
     card: "bg-[#10171c]",
@@ -278,7 +278,7 @@ export function ProjectCard({
           href={project.release}
           target="_blank"
           rel="noreferrer"
-          className="absolute right-10 bottom-10 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-[#11130f] shadow-xl transition-[opacity,transform] duration-300 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:focus-visible:translate-y-0 md:focus-visible:opacity-100 sm:right-12 sm:bottom-12"
+          className="absolute right-10 bottom-10 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-[#111d3f] shadow-xl transition-[opacity,transform] duration-300 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:focus-visible:translate-y-0 md:focus-visible:opacity-100 sm:right-12 sm:bottom-12"
         >
           <ActionIcon aria-hidden="true" className="size-3.5" />
           {actionLabel}

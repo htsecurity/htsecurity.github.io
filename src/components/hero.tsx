@@ -54,7 +54,7 @@ export function Hero({
       <div aria-hidden="true" className="hero-grid absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
-        className="absolute top-24 -left-40 -z-10 size-[30rem] rounded-full bg-acid/7 blur-[120px]"
+        className="absolute top-24 -left-40 -z-10 size-[30rem] rounded-full bg-signal/7 blur-[120px]"
       />
 
       <div className="section-shell grid items-center gap-10 py-16 lg:min-h-[calc(100vh-76px)] lg:grid-cols-[1.06fr_.94fr] lg:py-10">
@@ -66,8 +66,8 @@ export function Hero({
             className="mb-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.035] py-2 pr-4 pl-3"
           >
             <span className="relative flex size-2">
-              <span className="pulse-dot absolute inline-flex size-full rounded-full bg-acid" />
-              <span className="relative inline-flex size-2 rounded-full bg-acid" />
+              <span className="pulse-dot absolute inline-flex size-full rounded-full bg-signal" />
+              <span className="relative inline-flex size-2 rounded-full bg-signal" />
             </span>
             <span className="eyebrow text-white/65">
               {t.badge(projectCount)}
@@ -122,7 +122,7 @@ export function Hero({
           >
             <MagneticLink
               href="#proyectos"
-              className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-acid px-7 text-sm font-semibold text-[#11140d]"
+              className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-signal px-7 text-sm font-semibold text-[#0e1b3d]"
             >
               {t.explore}
               <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-1" />
@@ -135,7 +135,7 @@ export function Hero({
             >
               <GitHubIcon className="size-[18px]" />
               {t.github}
-              <ArrowUpRight className="size-4 text-white/45 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-acid" />
+              <ArrowUpRight className="size-4 text-white/45 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal" />
             </MagneticLink>
           </motion.div>
 
@@ -160,7 +160,7 @@ export function Hero({
             <div>
               <dt className="eyebrow text-white/32">{t.philosophy}</dt>
               <dd className="mt-2 text-2xl font-medium tracking-[-0.04em]">
-                Local<span className="text-acid">.</span>first
+                Local<span className="text-signal">.</span>first
               </dd>
             </div>
           </motion.dl>
@@ -184,10 +184,10 @@ export function Hero({
             aria-hidden="true"
             className="orbit absolute top-1/2 left-1/2 size-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/10"
           >
-            <span className="eyebrow absolute top-[12%] left-[8%] rounded-full border border-white/10 bg-[#11130f] px-3 py-2 text-acid">
+            <span className="eyebrow absolute top-[12%] left-[8%] rounded-full border border-white/10 bg-[#111d3f] px-3 py-2 text-signal">
               Swift
             </span>
-            <span className="eyebrow absolute right-[1%] bottom-[28%] rounded-full border border-white/10 bg-[#11130f] px-3 py-2 text-violet">
+            <span className="eyebrow absolute right-[1%] bottom-[28%] rounded-full border border-white/10 bg-[#111d3f] px-3 py-2 text-violet">
               Python
             </span>
           </div>
@@ -248,7 +248,7 @@ export function Hero({
             </div>
 
             <div className="glass absolute bottom-[10%] left-[-2%] flex items-center gap-3 rounded-2xl py-3 pr-5 pl-3">
-              <span className="grid size-9 place-items-center rounded-xl bg-acid text-[#12150e]">
+              <span className="grid size-9 place-items-center rounded-xl bg-signal text-[#0e1b3d]">
                 <Check className="size-4" strokeWidth={2.5} />
               </span>
               <span>

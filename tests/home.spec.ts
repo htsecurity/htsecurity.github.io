@@ -27,7 +27,7 @@ test("renders the portfolio and its ten projects", async ({ page }) => {
   const freevibe = page.locator('article[aria-labelledby="freevibe-title"]');
   await expect(freevibe.getByRole("link", { name: "Instalar" })).toHaveAttribute(
     "href",
-    "https://github.com/htsecurity/freevibe#get-started",
+    "https://github.com/htsecurity/freevibe#quick-start",
   );
   await expect(freevibe.getByRole("link", { name: "Descargar" })).toHaveCount(0);
   await expect(
@@ -119,7 +119,7 @@ test.describe("English site in an English browser", () => {
       page
         .locator('article[aria-labelledby="freevibe-title"]')
         .getByRole("link", { name: "Install" }),
-    ).toHaveAttribute("href", "https://github.com/htsecurity/freevibe#get-started");
+    ).toHaveAttribute("href", "https://github.com/htsecurity/freevibe#quick-start");
 
     await page.getByRole("link", { name: "Cambiar a español" }).click();
 

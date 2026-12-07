@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #080908;
-  --color-ink-raised: #131411;
-  --color-paper: #f3f4ee;
-  --color-muted: #a2a59b;
-  --color-acid: #c8ff3d;
+  --color-ink: #08122b;
+  --color-ink-raised: #111d3f;
+  --color-paper: #f4f6fb;
+  --color-muted: #a7b1c6;
+  --color-signal: #ffc21a; /* htsecurity signal yellow, see github.com/htsecurity/htsecurity design/README.md */
   --color-violet: #ae8cff;
   /* AbueloOS palette, shared with its README banner and Android app. */
   --color-abuelo-sky: #e4eaf1;
@@ -13,7 +13,7 @@
   --color-abuelo-call: #15803d;
   --color-abuelo-photos: #0369a1;
   --color-abuelo-sun: #fcd34d;
-  --font-display: var(--font-space);
+  --font-display: var(--font-atkinson);
   --font-mono: var(--font-dm-mono);
 }
 
@@ -54,8 +54,8 @@ button {
 }
 
 ::selection {
-  background: var(--color-acid);
-  color: #10120d;
+  background: var(--color-signal);
+  color: #0e1b3d;
 }
 
 ::-webkit-scrollbar {
@@ -63,17 +63,17 @@ button {
 }
 
 ::-webkit-scrollbar-track {
-  background: #080908;
+  background: #08122b;
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 3px solid #080908;
+  border: 3px solid #08122b;
   border-radius: 999px;
-  background: #35382f;
+  background: #2c3d70;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-acid);
+  outline: 2px solid var(--color-signal);
   outline-offset: 4px;
 }
 
@@ -108,7 +108,7 @@ button {
 }
 
 .text-gradient {
-  background: linear-gradient(110deg, #f4f5ef 5%, #b7f65a 42%, #b99aff 82%);
+  background: linear-gradient(110deg, #f4f6fb 5%, #ffc21a 42%, #b99aff 82%);
   background-clip: text;
   color: transparent;
 }
@@ -237,13 +237,13 @@ button {
 
 @keyframes pulse-dot {
   0% {
-    box-shadow: 0 0 0 0 rgb(200 255 61 / 0.55);
+    box-shadow: 0 0 0 0 rgb(255 194 26 / 0.55);
   }
   70% {
-    box-shadow: 0 0 0 9px rgb(200 255 61 / 0);
+    box-shadow: 0 0 0 9px rgb(255 194 26 / 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgb(200 255 61 / 0);
+    box-shadow: 0 0 0 0 rgb(255 194 26 / 0);
   }
 }
 

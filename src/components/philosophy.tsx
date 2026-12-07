@@ -23,7 +23,7 @@ export function Philosophy({ locale = "es" }: PhilosophyProps) {
       <div className="section-shell">
         <Reveal>
           <div className="flex items-center gap-3">
-            <span className="eyebrow text-acid">02</span>
+            <span className="eyebrow text-signal">02</span>
             <span className="h-px w-10 bg-white/18" />
             <span className="eyebrow text-white/38">{t.eyebrow}</span>
           </div>
@@ -49,9 +49,9 @@ export function Philosophy({ locale = "es" }: PhilosophyProps) {
             const Icon = icons[index];
             return (
               <Reveal key={principle.title} delay={index * 0.09}>
-                <article className="group h-full rounded-[26px] border border-white/9 bg-white/[0.025] p-7 transition-colors duration-500 hover:border-acid/30 hover:bg-acid/[0.035] sm:p-8">
+                <article className="group h-full rounded-[26px] border border-white/9 bg-white/[0.025] p-7 transition-colors duration-500 hover:border-signal/30 hover:bg-signal/[0.035] sm:p-8">
                   <div className="flex items-center justify-between">
-                    <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-acid transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105">
+                    <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-signal transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105">
                       <Icon className="size-5" strokeWidth={1.6} />
                     </span>
                     <span className="eyebrow text-white/22">
@@ -71,10 +71,10 @@ export function Philosophy({ locale = "es" }: PhilosophyProps) {
         </div>
 
         <Reveal delay={0.15}>
-          <div className="mt-5 flex flex-col items-start justify-between gap-5 rounded-[26px] border border-white/9 bg-[#0e100d] px-7 py-6 font-mono text-sm sm:flex-row sm:items-center sm:px-8">
+          <div className="mt-5 flex flex-col items-start justify-between gap-5 rounded-[26px] border border-white/9 bg-[#0b1533] px-7 py-6 font-mono text-sm sm:flex-row sm:items-center sm:px-8">
             <code className="text-white/42">
               <span className="text-violet">while</span> (problem) {"{"} 
-              <span className="text-acid">buildSomethingUseful</span>(); {"}"}
+              <span className="text-signal">buildSomethingUseful</span>(); {"}"}
             </code>
             <span className="eyebrow text-white/25">{t.codePurpose}</span>
           </div>

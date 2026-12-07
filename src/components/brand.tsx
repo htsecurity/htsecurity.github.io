@@ -7,20 +7,19 @@ type BrandProps = {
 };
 
 export function BrandMark({ className = "" }: { className?: string }) {
+  // The "ht" monogram, drawn from Atkinson Hyperlegible Next ExtraBold outlines.
   return (
     <svg
       aria-hidden="true"
       className={className}
-      viewBox="0 0 40 40"
-      fill="none"
+      viewBox="0 0 512 512"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <rect width="40" height="40" rx="12" fill="#C8FF3D" />
-      <path
-        d="M20 7C21.7 14.1 25.9 18.3 33 20C25.9 21.7 21.7 25.9 20 33C18.3 25.9 14.1 21.7 7 20C14.1 18.3 18.3 14.1 20 7Z"
-        fill="#10120D"
-      />
-      <circle cx="20" cy="20" r="3.2" fill="#C8FF3D" />
+      <rect width="512" height="512" rx="123" fill="#FFC21A" />
+      <g fill="#0E1B3D" transform="translate(71 394.7) scale(0.3919 -0.3919)">
+        <path d="M51 0V708H216V432Q227 450 248.5 468.0Q270 486 301.0 498.5Q332 511 369 511Q430 511 467.0 489.0Q504 467 521.0 424.0Q538 381 538 318V0H373V283Q373 318 365.5 340.5Q358 363 342.5 374.0Q327 385 302 385Q256 385 236.0 351.0Q216 317 216 252V0Z" />
+        <path transform="translate(530 0)" d="M263 0Q199 0 161.0 11.0Q123 22 106.5 52.5Q90 83 90 143V371H8V496H90V620H255V496H363V371H255V188Q255 154 269.5 143.5Q284 133 321 133H363V0Z" />
+      </g>
     </svg>
   );
 }
@@ -38,10 +37,10 @@ export function Brand({
       aria-label={t.brand.homeAria}
       className={`group inline-flex min-h-11 items-center gap-3 ${className}`}
     >
-      <BrandMark className="size-9 transition-transform duration-500 group-hover:rotate-45" />
+      <BrandMark className="size-9 transition-transform duration-300 group-hover:-translate-y-0.5" />
       {!compact && (
         <span className="text-[1.05rem] font-semibold tracking-[-0.04em]">
-          htsecurity<span className="text-acid">.</span>
+          htsecurity<span className="text-signal">.</span>
         </span>
       )}
     </a>

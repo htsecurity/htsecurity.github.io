@@ -23,7 +23,7 @@ export function ProjectsSection({
           <div className="mb-12 flex flex-col justify-between gap-8 lg:mb-16 lg:flex-row lg:items-end">
             <div>
               <div className="mb-6 flex items-center gap-3">
-                <span className="eyebrow text-acid">01</span>
+                <span className="eyebrow text-signal">01</span>
                 <span className="h-px w-10 bg-white/18" />
                 <span className="eyebrow text-white/38">{t.eyebrow}</span>
               </div>
@@ -45,7 +45,7 @@ export function ProjectsSection({
               >
                 <GitHubIcon className="size-4" />
                 {t.allRepos}
-                <ArrowUpRight className="size-4 text-acid" />
+                <ArrowUpRight className="size-4 text-signal" />
               </a>
             </div>
           </div>

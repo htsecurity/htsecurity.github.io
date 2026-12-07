@@ -16,62 +16,37 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "68px 74px",
-          background:
-            "radial-gradient(circle at 85% 15%, rgba(174,140,255,.28), transparent 42%), #080908",
-          color: "#f3f4ee",
+          background: "#0e1b3d",
+          color: "#ffffff",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              width: 52,
-              height: 52,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 15,
-              background: "#c8ff3d",
-              color: "#10120d",
-              fontSize: 20,
-              fontWeight: 700,
-            }}
-          >
-            HT
-          </div>
-          <span style={{ fontSize: 30, letterSpacing: -1 }}>htsecurity.</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <svg width="64" height="64" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="123" fill="#ffc21a" />
+            <g fill="#0e1b3d" transform="translate(71 394.7) scale(0.3919 -0.3919)">
+              <path d="M51 0V708H216V432Q227 450 248.5 468.0Q270 486 301.0 498.5Q332 511 369 511Q430 511 467.0 489.0Q504 467 521.0 424.0Q538 381 538 318V0H373V283Q373 318 365.5 340.5Q358 363 342.5 374.0Q327 385 302 385Q256 385 236.0 351.0Q216 317 216 252V0Z" />
+              <path
+                transform="translate(530 0)"
+                d="M263 0Q199 0 161.0 11.0Q123 22 106.5 52.5Q90 83 90 143V371H8V496H90V620H255V496H363V371H255V188Q255 154 269.5 143.5Q284 133 321 133H363V0Z"
+              />
+            </g>
+          </svg>
+          <span style={{ fontSize: 40, fontWeight: 700, letterSpacing: -1 }}>htsecurity</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <span
-            style={{
-              fontSize: 82,
-              lineHeight: 1.02,
-              letterSpacing: -5,
-            }}
-          >
-            Pequeñas apps.
-          </span>
-          <span
-            style={{
-              fontSize: 82,
-              lineHeight: 1.02,
-              letterSpacing: -5,
-              color: "#c8ff3d",
-            }}
-          >
-            Grandes superpoderes.
-          </span>
+          <span style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3 }}>Pequeñas apps.</span>
+          <span style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3 }}>Grandes superpoderes.</span>
         </div>
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
-            color: "rgba(243,244,238,.55)",
-            fontSize: 21,
-            letterSpacing: 2,
+            color: "#b4bed3",
+            fontSize: 26,
           }}
         >
-          <span>OPEN SOURCE · LOCAL FIRST</span>
+          <span>Apps gratis y de código abierto</span>
           <span>github.com/htsecurity</span>
         </div>
       </div>
