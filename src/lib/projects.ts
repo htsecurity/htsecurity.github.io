@@ -26,11 +26,13 @@ export type Project = {
   headline: string;
   description: string;
   repository: string;
-  /** Target of the card's main button: the latest release, or the install
-   * instructions for a project without release downloads. */
+  /** Target of the card's main button: the latest release, the install
+   * instructions, or the README video for a project without release
+   * downloads. */
   release: string;
-  /** "install" labels the main button for a project installed from source. */
-  action?: "install";
+  /** "install" labels the main button for a project installed from source;
+   * "video" for one whose README opens with a demo video. */
+  action?: "install" | "video";
   language: string;
   license: string;
   stars: number;
@@ -44,6 +46,7 @@ export type Project = {
   icon?: string;
   visual:
     | "freevibe"
+    | "abueloos"
     | "sbtfix"
     | "macvibe"
     | "htransfer"
@@ -85,6 +88,33 @@ const curatedProjects: CuratedProject[] = [
     imageHeight: 825,
     icon: "/projects/freevibe-icon.png",
     visual: "freevibe",
+  },
+  {
+    slug: "movil-abuelos",
+    name: "AbueloOS",
+    shortName: "AbueloOS",
+    eyebrow: "LA FAMILIA, A UN TOQUE",
+    headline: "Un móvil que tus abuelos sí saben usar.",
+    description:
+      "Un Android con botones enormes con dibujos y las caras de la familia arriba. La familia lo cuida a distancia desde su app, en iPhone o Android. Gratis y de código abierto (MIT).",
+    repository: "https://github.com/htsecurity/movil-abuelos",
+    // AbueloOS has no APK in its releases: the README opens with the
+    // 1-minute video and the build steps.
+    release: "https://github.com/htsecurity/movil-abuelos#readme",
+    action: "video",
+    language: "Java",
+    license: "MIT",
+    fallbackStars: 8,
+    fallbackForks: 0,
+    platform: "Android 9+ · App familiar · iOS y Android",
+    tags: ["Mayores", "Familia", "Accesibilidad"],
+    image: "/projects/abueloos-banner.png",
+    imageAlt:
+      "AbueloOS en un Android con botones grandes y las caras de la familia, junto a la app de la familia en un iPhone, con datos de ejemplo",
+    imageWidth: 1280,
+    imageHeight: 640,
+    icon: "/projects/abueloos-icon.png",
+    visual: "abueloos",
   },
   {
     slug: "header-replay",
@@ -295,6 +325,16 @@ const englishCopy: Record<string, ProjectCopy> = {
       "freevibe local dashboard answering with a free model and naming the provider that replied",
     platform: "CLI · Coding agent · 10 AI sources",
     tags: ["Free AI", "Coding agent", "Vibecoding"],
+  },
+  "movil-abuelos": {
+    eyebrow: "FAMILY, ONE TAP AWAY",
+    headline: "A phone your grandparents can actually use.",
+    description:
+      "Android with huge picture buttons and the family's faces on top. The family looks after it remotely from their own app, on iPhone or Android. Free and open source (MIT).",
+    imageAlt:
+      "AbueloOS on an Android phone with big buttons and family faces, next to the family app on an iPhone, with sample data",
+    platform: "Android 9+ · Family app · iOS and Android",
+    tags: ["Seniors", "Family", "Accessibility"],
   },
   "header-replay": {
     eyebrow: "SECURITY WITHOUT SURPRISES",

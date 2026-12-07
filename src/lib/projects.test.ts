@@ -21,10 +21,11 @@ function repository(overrides: Partial<Repository>): Repository {
 }
 
 describe("project repository data", () => {
-  it("keeps the nine original projects in the curated fallback", () => {
-    expect(fallbackProjects).toHaveLength(9);
+  it("keeps the ten original projects in the curated fallback", () => {
+    expect(fallbackProjects).toHaveLength(10);
     expect(fallbackProjects.map((project) => project.slug)).toEqual([
       "freevibe",
+      "movil-abuelos",
       "header-replay",
       "llm-web-guard",
       "ipp-doctor",
@@ -89,8 +90,70 @@ describe("project repository data", () => {
       expect(freevibe.release).not.toContain("/releases");
     }
     expect(
-      getFallbackProjects("es").filter((project) => project.action),
+      getFallbackProjects("es").filter((project) => project.action === "install"),
     ).toHaveLength(1);
+  });
+
+  it("keeps the AbueloOS card copy in Spanish for the Spanish site", () => {
+    const abueloos = getFallbackProjects("es")[1];
+
+    expect(abueloos).toMatchObject({
+      slug: "movil-abuelos",
+      shortName: "AbueloOS",
+      eyebrow: "LA FAMILIA, A UN TOQUE",
+      headline: "Un móvil que tus abuelos sí saben usar.",
+      repository: "https://github.com/htsecurity/movil-abuelos",
+      license: "MIT",
+      tags: ["Mayores", "Familia", "Accesibilidad"],
+      image: "/projects/abueloos-banner.png",
+      icon: "/projects/abueloos-icon.png",
+      visual: "abueloos",
+    });
+    expect(abueloos.description).toContain("iPhone o Android");
+    expect(abueloos.description).toContain("(MIT)");
+  });
+
+  it("localizes the AbueloOS card for the English site", () => {
+    const abueloos = getFallbackProjects("en")[1];
+
+    expect(abueloos).toMatchObject({
+      slug: "movil-abuelos",
+      shortName: "AbueloOS",
+      eyebrow: "FAMILY, ONE TAP AWAY",
+      headline: "A phone your grandparents can actually use.",
+      tags: ["Seniors", "Family", "Accessibility"],
+    });
+    expect(abueloos.description).toContain("iPhone or Android");
+    expect(abueloos.description).toContain("(MIT)");
+  });
+
+  it("sends AbueloOS's main button to the README video, not a release", () => {
+    for (const locale of ["es", "en"] as const) {
+      const abueloos = getFallbackProjects(locale)[1];
+
+      expect(abueloos).toMatchObject({
+        slug: "movil-abuelos",
+        action: "video",
+        release: "https://github.com/htsecurity/movil-abuelos#readme",
+      });
+      expect(abueloos.release).not.toContain("/releases");
+    }
+  });
+
+  it("takes AbueloOS's live stars from the movil-abuelos repository", () => {
+    const projects = mergeRepositories([
+      repository({
+        name: "movil-abuelos",
+        html_url: "https://github.com/htsecurity/movil-abuelos",
+        stargazers_count: 512,
+        forks_count: 31,
+        language: "Java",
+      }),
+    ]);
+
+    expect(
+      projects.find((project) => project.slug === "movil-abuelos"),
+    ).toMatchObject({ stars: 512, forks: 31, language: "Java", license: "MIT" });
   });
 
   it("localizes the curated copy for the English site", () => {

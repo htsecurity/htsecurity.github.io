@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("renders the portfolio and its nine projects", async ({ page }) => {
+test("renders the portfolio and its ten projects", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -12,7 +12,7 @@ test("renders the portfolio and its nine projects", async ({ page }) => {
       name: /Pequeñas apps\. Grandes superpoderes\./,
     }),
   ).toBeVisible();
-  await expect(page.locator("article[aria-labelledby]")).toHaveCount(9);
+  await expect(page.locator("article[aria-labelledby]")).toHaveCount(10);
   await expect(
     page.getByRole("link", { name: "Abrir sbtfix en GitHub" }),
   ).toHaveAttribute("href", "https://github.com/htsecurity/sbtfix");
@@ -38,6 +38,48 @@ test("renders the portfolio and its nine projects", async ({ page }) => {
   expect(pageErrors).toEqual([]);
 });
 
+// AbueloOS ships no APK: its main button opens the README, which starts
+// with the 1-minute video.
+test("sends the AbueloOS card to its README video in both languages", async ({
+  page,
+}) => {
+  const cases = [
+    {
+      path: "/",
+      label: "Ver el vídeo",
+      openOnGitHub: "Abrir AbueloOS en GitHub",
+      headline: "Un móvil que tus abuelos sí saben usar.",
+      download: "Descargar",
+    },
+    {
+      path: "/en/",
+      label: "Watch the video",
+      openOnGitHub: "Open AbueloOS on GitHub",
+      headline: "A phone your grandparents can actually use.",
+      download: "Download",
+    },
+  ];
+
+  for (const { path, label, openOnGitHub, headline, download } of cases) {
+    await page.goto(path);
+    const abueloos = page.locator(
+      'article[aria-labelledby="movil-abuelos-title"]',
+    );
+
+    await expect(
+      abueloos.getByRole("heading", { level: 3, name: headline }),
+    ).toBeVisible();
+    await expect(abueloos.getByRole("link", { name: label })).toHaveAttribute(
+      "href",
+      "https://github.com/htsecurity/movil-abuelos#readme",
+    );
+    await expect(abueloos.getByRole("link", { name: download })).toHaveCount(0);
+    await expect(
+      abueloos.getByRole("link", { name: openOnGitHub }),
+    ).toHaveAttribute("href", "https://github.com/htsecurity/movil-abuelos");
+  }
+});
+
 test.describe("English site in an English browser", () => {
   test.use({ locale: "en-US" });
 
@@ -56,7 +98,7 @@ test.describe("English site in an English browser", () => {
         name: /Small apps\. Big superpowers\./,
       }),
     ).toBeVisible();
-    await expect(page.locator("article[aria-labelledby]")).toHaveCount(9);
+    await expect(page.locator("article[aria-labelledby]")).toHaveCount(10);
     await expect(
       page.getByRole("link", { name: "Open sbtfix on GitHub" }),
     ).toHaveAttribute("href", "https://github.com/htsecurity/sbtfix");

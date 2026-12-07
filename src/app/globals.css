@@ -7,6 +7,12 @@
   --color-muted: #a2a59b;
   --color-acid: #c8ff3d;
   --color-violet: #ae8cff;
+  /* AbueloOS palette, shared with its README banner and Android app. */
+  --color-abuelo-sky: #e4eaf1;
+  --color-abuelo-night: #0f172a;
+  --color-abuelo-call: #15803d;
+  --color-abuelo-photos: #0369a1;
+  --color-abuelo-sun: #fcd34d;
   --font-display: var(--font-space);
   --font-mono: var(--font-dm-mono);
 }

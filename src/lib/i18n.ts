@@ -54,6 +54,7 @@ const es = {
     forks: "Forks",
     download: "Descargar",
     install: "Instalar",
+    video: "Ver el vídeo",
   },
   philosophy: {
     eyebrow: "Manifiesto",
@@ -159,6 +160,7 @@ const en: Dictionary = {
     forks: "Forks",
     download: "Download",
     install: "Install",
+    video: "Watch the video",
   },
   philosophy: {
     eyebrow: "Manifesto",

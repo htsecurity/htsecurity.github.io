@@ -14,8 +14,10 @@ import {
   Download,
   GitFork,
   Headphones,
+  Play,
   Star,
   Terminal,
+  type LucideIcon,
 } from "lucide-react";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
@@ -48,6 +50,14 @@ const visualStyles = {
     glow: "from-[#a855f7]/28",
     accent: "text-[#d4a5ff]",
     icon: "bg-[#c77dff] text-[#1b0a26]",
+  },
+  // AbueloOS's night status bar, the blue of its FOTOS button as the glow,
+  // and its sun yellow for the eyebrow; green and blue are too dim for text.
+  abueloos: {
+    card: "bg-abuelo-night",
+    glow: "from-abuelo-photos/45",
+    accent: "text-abuelo-sun",
+    icon: "bg-abuelo-call text-abuelo-sky",
   },
   sbtfix: {
     card: "bg-[#17131f]",
@@ -99,6 +109,11 @@ const visualStyles = {
   },
 };
 
+const actionIcons: Record<NonNullable<Project["action"]>, LucideIcon> = {
+  install: Terminal,
+  video: Play,
+};
+
 type ProjectCardProps = {
   project: Project;
   index: number;
@@ -122,8 +137,8 @@ export function ProjectCard({
   const rotateX = useTransform(smoothY, [-0.5, 0.5], [2, -2]);
   const style = visualStyles[project.visual];
   const wide = index === 0 || index === 3;
-  const ActionIcon = project.action === "install" ? Terminal : Download;
-  const actionLabel = project.action === "install" ? t.install : t.download;
+  const ActionIcon = project.action ? actionIcons[project.action] : Download;
+  const actionLabel = project.action ? t[project.action] : t.download;
 
   function handleMove(event: MouseEvent<HTMLElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -279,9 +294,10 @@ type ProjectGridProps = {
 };
 
 // Column spans for catalogue sizes that the default 7/5 · 5/7 rhythm leaves
-// uneven. Nine cards: 7/5 · 5/7 · 4/4/4 · 7/5 on wide screens. Below xl a
-// 5- or 4-column card is too narrow for the headline, so tablets and small
-// laptops get the newest project full width and then even pairs.
+// uneven. Nine cards: 7/5 · 5/7 · 4/4/4 · 7/5 on wide screens. Ten cards:
+// five 7/5 · 5/7 pairs. Below xl a 5- or 4-column card is too narrow for the
+// headline, so tablets and small laptops get the featured projects full
+// width (one with nine cards, two with ten) and then even pairs.
 const gridLayouts: Partial<Record<number, readonly string[]>> = {
   7: [
     "md:col-span-7",
@@ -300,6 +316,18 @@ const gridLayouts: Partial<Record<number, readonly string[]>> = {
     "md:col-span-6 xl:col-span-4",
     "md:col-span-6 xl:col-span-4",
     "md:col-span-6 xl:col-span-4",
+    "md:col-span-6 xl:col-span-7",
+    "md:col-span-6 xl:col-span-5",
+  ],
+  10: [
+    "md:col-span-12 xl:col-span-7",
+    "md:col-span-12 xl:col-span-5",
+    "md:col-span-6 xl:col-span-5",
+    "md:col-span-6 xl:col-span-7",
+    "md:col-span-6 xl:col-span-7",
+    "md:col-span-6 xl:col-span-5",
+    "md:col-span-6 xl:col-span-5",
+    "md:col-span-6 xl:col-span-7",
     "md:col-span-6 xl:col-span-7",
     "md:col-span-6 xl:col-span-5",
   ],
