@@ -22,13 +22,18 @@ export const metadata: Metadata = {
     template: "%s · htsecurity",
   },
   description:
-    "Open-source tools for macOS, Linux, PS5 and developers. Discover header-replay, llm-web-guard, ipp-doctor, cups-support-bundle, sbtfix, MacVibe, HTransferPS5 and GTA VI Save Lab.",
+    "Open-source tools for Android, macOS, Linux, PS5 and developers. Discover freevibe, AbueloOS, header-replay, llm-web-guard, ipp-doctor, cups-support-bundle, sbtfix, MacVibe, HTransferPS5 and GTA VI Save Lab.",
   applicationName: "htsecurity",
   authors: [{ name: "htsecurity", url: "https://github.com/htsecurity" }],
   creator: "htsecurity",
   keywords: [
     "htsecurity",
     "open source",
+    "freevibe",
+    "AbueloOS",
+    "movil-abuelos",
+    "phone for seniors",
+    "Android",
     "macOS",
     "PS5",
     "sbtfix",
@@ -49,13 +54,13 @@ export const metadata: Metadata = {
     siteName: "htsecurity",
     title: "htsecurity — Useful software. No nonsense.",
     description:
-      "Small open tools for macOS, PS5 and developers.",
+      "Small open tools for Android, macOS, PS5 and developers.",
   },
   twitter: {
     card: "summary_large_image",
     title: "htsecurity — Small apps. Big superpowers.",
     description:
-      "Open-source tools for macOS, PS5 and developers.",
+      "Open-source tools for Android, macOS, PS5 and developers.",
   },
   alternates: {
     canonical: "/en/",

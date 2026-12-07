@@ -77,6 +77,19 @@ test("sends the AbueloOS card to its README video in both languages", async ({
     await expect(
       abueloos.getByRole("link", { name: openOnGitHub }),
     ).toHaveAttribute("href", "https://github.com/htsecurity/movil-abuelos");
+
+    // Search results and link previews name it too.
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      /freevibe, AbueloOS, header-replay/,
+    );
+    await expect(page.locator('meta[name="keywords"]')).toHaveAttribute(
+      "content",
+      /AbueloOS/,
+    );
+    await expect(
+      page.locator('meta[property="og:description"]'),
+    ).toHaveAttribute("content", /Android/);
   }
 });
 

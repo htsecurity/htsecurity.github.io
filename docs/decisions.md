@@ -11,3 +11,4 @@
 - 2026-12-07: Self-host the AbueloOS README banner and the family app's launcher icon under public/projects, like every other card. The banner has Spanish text baked in and is shown on /en/ too, because the app itself is Spanish-only.
 - 2026-12-07: AbueloOS colours are theme tokens (abuelo-*): night card, photos-blue glow, sun-yellow eyebrow, call-green icon. Green and blue are too dim for small text on night.
 - 2026-12-07: Ten cards lay out as five 7/5 · 5/7 pairs on xl; below xl freevibe and AbueloOS are full width and the other eight form even pairs.
+- 2026-12-08: Name freevibe and AbueloOS first in both layouts' meta description and keywords (card order), and add Android to the meta and link-preview descriptions. freevibe was missing from that list too; a project list without the first card read wrong.
