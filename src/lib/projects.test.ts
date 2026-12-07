@@ -84,7 +84,7 @@ describe("project repository data", () => {
       expect(freevibe).toMatchObject({
         slug: "freevibe",
         action: "install",
-        release: "https://github.com/htsecurity/freevibe#get-started",
+        release: "https://github.com/htsecurity/freevibe#quick-start",
       });
       expect(freevibe.release).not.toContain("/releases");
     }
