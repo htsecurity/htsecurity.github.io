@@ -67,10 +67,10 @@ const curatedProjects: CuratedProject[] = [
     eyebrow: "TODAS LAS IA GRATIS, UN PROGRAMA",
     headline: "Todas las IA gratis para programar, en un solo programa.",
     description:
-      "Gemini, Groq, NVIDIA, Kilo, OpenRouter y la IA de tu ordenador, juntas en una sola app de terminal. Pides lo que quieres y programa con una IA disponible. Si se agota un límite, cambia de IA. Te enseña cuánto uso gratis te queda cuando el proveedor publica esa cifra. Empieza con Kilo sin clave.",
+      "Un agente de programación para la terminal, como Claude Code, que empieza con IA gratis (Gemini, Groq, NVIDIA, Kilo, OpenRouter o la de tu ordenador) y solo usa modelos de pago cuando tú lo dices. Edita archivos y ejecuta comandos con tu permiso, cambia de IA cuando se agota un límite y te enseña lo que gastas. Empieza con Kilo sin clave.",
     repository: "https://github.com/htsecurity/freevibe",
     // freevibe installs with npx/npm from GitHub and has no release files.
-    release: "https://github.com/htsecurity/freevibe#get-started",
+    release: "https://github.com/htsecurity/freevibe#quick-start",
     action: "install",
     language: "TypeScript",
     license: "MIT",
@@ -80,7 +80,7 @@ const curatedProjects: CuratedProject[] = [
     tags: ["IA gratis", "Agente de código", "Vibecoding"],
     image: "/projects/freevibe-dashboard.png",
     imageAlt:
-      "Panel de freevibe con una respuesta de un modelo gratis y la lista de proveedores",
+      "Panel local de freevibe respondiendo con un modelo gratis y diciendo qué proveedor contestó",
     imageWidth: 1200,
     imageHeight: 825,
     icon: "/projects/freevibe-icon.png",
@@ -290,9 +290,9 @@ const englishCopy: Record<string, ProjectCopy> = {
     eyebrow: "EVERY FREE AI, ONE PROGRAM",
     headline: "Every free AI for coding, in one program.",
     description:
-      "Gemini, Groq, NVIDIA, Kilo, OpenRouter and the AI on your own computer, together in one terminal app. Ask for what you want and it codes with an available AI. If a limit runs out, it switches. It shows how much free use you have left when the provider publishes that number. Start with Kilo without a key.",
+      "A coding agent for your terminal, like Claude Code, that starts on free AI (Gemini, Groq, NVIDIA, Kilo, OpenRouter or the one on your computer) and uses paid models only when you say so. It edits files and runs commands with your approval, switches AI when a limit runs out and shows what you spend. Start with Kilo without a key.",
     imageAlt:
-      "freevibe dashboard with an answer from a free model and the provider list",
+      "freevibe local dashboard answering with a free model and naming the provider that replied",
     platform: "CLI · Coding agent · 10 AI sources",
     tags: ["Free AI", "Coding agent", "Vibecoding"],
   },

@@ -42,12 +42,12 @@ function PlatformLine({ platform }: { platform: string }) {
 }
 
 const visualStyles = {
-  // Two-tone like freevibe's own mark: lime copy over a violet glow.
+  // The purple of freevibe's capybara mascot (its suit), over a deep plum card.
   freevibe: {
-    card: "bg-ink-raised",
-    glow: "from-violet/22",
-    accent: "text-acid",
-    icon: "bg-acid text-ink",
+    card: "bg-[#140d1c]",
+    glow: "from-[#a855f7]/28",
+    accent: "text-[#d4a5ff]",
+    icon: "bg-[#c77dff] text-[#1b0a26]",
   },
   sbtfix: {
     card: "bg-[#17131f]",
