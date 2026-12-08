@@ -31,10 +31,19 @@ function noiseBuffer(audio: AudioContext): AudioBuffer {
   return buffer;
 }
 
+/** Plays the key sound. Sound is decoration: if audio fails, the key still works. */
 export function playKeyClick(): void {
+  try {
+    playClick();
+  } catch {
+    // WebAudio can be blocked or missing (old browsers, strict privacy modes).
+  }
+}
+
+function playClick(): void {
   const audio = getContext();
   if (!audio) return;
-  if (audio.state === "suspended") void audio.resume();
+  if (audio.state === "suspended") void audio.resume().catch(() => undefined);
 
   const start = audio.currentTime;
 

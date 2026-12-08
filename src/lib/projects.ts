@@ -76,7 +76,7 @@ const curatedProjects: CuratedProject[] = [
     language: "Java",
     license: "MIT",
     icon: "/icons/abueloos.png",
-    fallbackStars: 18,
+    fallbackStars: 25,
     fallbackForks: 0,
     copy: {
       es: {

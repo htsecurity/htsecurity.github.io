@@ -118,8 +118,8 @@ export function KeyboardHero({ projects, locale }: KeyboardHeroProps) {
       const letter = event.key.length === 1 ? event.key.toUpperCase() : "";
       if (!rows.some((row) => row.includes(letter)) || letter === "") return;
       flash(letter);
-      if (soundOn) playKeyClick();
       choose(letter);
+      if (soundOn) playKeyClick();
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -136,8 +136,8 @@ export function KeyboardHero({ projects, locale }: KeyboardHeroProps) {
   }, [flash]);
 
   function pressOnScreen(letter: string) {
-    if (soundOn) playKeyClick();
     choose(letter);
+    if (soundOn) playKeyClick();
   }
 
   return (

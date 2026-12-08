@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { BookOpen, Gift, MessageCircle, Repeat, ShieldCheck, Tag } from "lucide-react";
 import { CopyCommand } from "@/components/copy-command";
 import { GitHubIcon } from "@/components/brand";
@@ -14,6 +14,14 @@ type FreevibeSectionProps = { project: Project; locale: Locale };
 
 export function FreevibeSection({ project, locale }: FreevibeSectionProps) {
   const t = getDictionary(locale).freevibe;
+  const { props: demo } = getImageProps({
+    src: `/freevibe/demo-${locale}.svg`,
+    alt: "",
+    width: DEMO_WIDTH,
+    height: DEMO_HEIGHT,
+    loading: "lazy",
+    unoptimized: true,
+  });
   const links = [
     { href: `${project.repository}/releases/tag/v0.2.0`, label: t.release, Icon: Tag },
     { href: `${project.repository}/discussions`, label: t.feedback, Icon: MessageCircle },
@@ -93,17 +101,16 @@ export function FreevibeSection({ project, locale }: FreevibeSectionProps) {
             unoptimized
           />
           <div className="fv-terminal">
-            {/* An animated SVG recording of a real session. It stops on its own
-                first frame when the visitor asks for reduced motion. */}
-            <Image
-              src={`/freevibe/demo-${locale}.svg`}
-              alt={t.demoAlt}
-              width={DEMO_WIDTH}
-              height={DEMO_HEIGHT}
-              className="block h-auto w-full"
-              loading="lazy"
-              unoptimized
-            />
+            {/* An animated SVG recording of a real session. Browsers ignore the
+                SVG's own reduced-motion rule inside an <img>, so visitors who ask
+                for less motion get a still copy showing the finished session. */}
+            <picture>
+              <source
+                media="(prefers-reduced-motion: reduce)"
+                srcSet={`/freevibe/demo-${locale}-still.svg`}
+              />
+              <img {...demo} alt={t.demoAlt} className="block h-auto w-full" />
+            </picture>
           </div>
         </div>
       </div>

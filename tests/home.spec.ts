@@ -13,6 +13,16 @@ function activeSheet(page: Page) {
   return page.locator('#hero-sheet .sheet[data-active="true"]');
 }
 
+/** The file the browser picked for the freevibe terminal recording. */
+async function demoSource(page: Page): Promise<string> {
+  const demo = page.locator("#freevibe picture img");
+  await demo.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => demo.evaluate((image: HTMLImageElement) => image.currentSrc))
+    .not.toBe("");
+  return demo.evaluate((image: HTMLImageElement) => image.currentSrc);
+}
+
 test("renders the portfolio, its keyboard and its twelve projects", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/");
@@ -105,16 +115,25 @@ test("the shortcuts key turns single-letter shortcuts off and remembers it", asy
   ).toHaveAttribute("aria-pressed", "false");
 });
 
-test("the sound key is off until it is pressed", async ({ page }) => {
+test("the sound key is off until pressed, and keys still work with sound on", async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
   await page.goto("/");
-  const sound = page
-    .getByRole("group", { name: KEYBOARD_ES })
-    .getByRole("button", { name: "Sonido de las teclas" });
+  const keyboard = page.getByRole("group", { name: KEYBOARD_ES });
+  const sound = keyboard.getByRole("button", { name: "Sonido de las teclas" });
 
   await expect(sound).toHaveAttribute("aria-pressed", "false");
   await sound.click();
   await expect(sound).toHaveAttribute("aria-pressed", "true");
   await expect(sound).toContainText("Sonido: sí");
+
+  // Both paths play the sound: a click on screen and a real key press.
+  await keyboard.getByRole("button", { name: "Downloady" }).click();
+  await expect(activeSheet(page)).toContainText("1.800 webs");
+  await page.keyboard.press("l");
+  await expect(activeSheet(page)).toContainText("prompt injection");
+  expect(errors).toEqual([]);
 });
 
 test("sends AbueloOS to its README video in both languages", async ({ page }) => {
@@ -180,6 +199,7 @@ test("copies the freevibe install command", async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     "npx github:htsecurity/freevibe",
   );
+  expect(await demoSource(page)).toMatch(/\/freevibe\/demo-es\.svg$/);
 });
 
 test("filters the app list by topic", async ({ page }) => {
@@ -254,6 +274,8 @@ test.describe("with reduced motion", () => {
       "aria-pressed",
       "true",
     );
+    // The terminal recording is swapped for a still of the finished session.
+    expect(await demoSource(page)).toMatch(/\/freevibe\/demo-es-still\.svg$/);
   });
 });
 
