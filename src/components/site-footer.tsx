@@ -1,9 +1,10 @@
 import { ArrowUp } from "lucide-react";
-import { BrandGlyph, GitHubIcon, YouTubeIcon } from "@/components/brand";
+import { BrandGlyph, GitHubIcon, XIcon, YouTubeIcon } from "@/components/brand";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
 const GITHUB_URL = "https://github.com/htsecurity";
 const YOUTUBE_URL = "https://www.youtube.com/@htsecuritygithub";
+const X_URL = "https://x.com/htsecuritydev";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
@@ -31,6 +32,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <a className="btn btn-quiet" href={YOUTUBE_URL}>
                 <YouTubeIcon className="size-4" />
                 {t.footer.youtube}
+              </a>
+            </li>
+            <li>
+              <a className="btn btn-quiet" href={X_URL}>
+                <XIcon className="size-4" />
+                {t.footer.x}
               </a>
             </li>
             <li>

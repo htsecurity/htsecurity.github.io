@@ -91,6 +91,7 @@ export type Dictionary = {
     keyLabel: string;
     github: string;
     youtube: string;
+    x: string;
     switchLabel: string;
     copyright: (year: number) => string;
     backToTop: string;
@@ -245,6 +246,7 @@ const es: Dictionary = {
     keyLabel: "Ir al perfil de htsecurity en GitHub",
     github: "GitHub",
     youtube: "YouTube",
+    x: "@htsecuritydev",
     switchLabel: "English",
     copyright: (year) => `© ${year} htsecurity. Cada proyecto lleva su licencia (MIT o GPL-3.0).`,
     backToTop: "Volver arriba",
@@ -399,6 +401,7 @@ const en: Dictionary = {
     keyLabel: "Go to the htsecurity profile on GitHub",
     github: "GitHub",
     youtube: "YouTube",
+    x: "@htsecuritydev",
     switchLabel: "Español",
     copyright: (year) => `© ${year} htsecurity. Each project carries its own licence (MIT or GPL-3.0).`,
     backToTop: "Back to top",
