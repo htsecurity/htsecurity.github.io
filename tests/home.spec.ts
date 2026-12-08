@@ -1,29 +1,38 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-test("renders the portfolio and its ten projects", async ({ page }) => {
-  const pageErrors: string[] = [];
-  page.on("pageerror", (error) => pageErrors.push(error.message));
+const KEYBOARD_ES = "Teclado de apps. Cada tecla con icono abre un proyecto.";
+const KEYBOARD_EN = "App keyboard. Every key with an icon opens a project.";
 
+function collectErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  return errors;
+}
+
+function activeSheet(page: Page) {
+  return page.locator('#hero-sheet .sheet[data-active="true"]');
+}
+
+test("renders the portfolio, its keyboard and its twelve projects", async ({ page }) => {
+  const errors = collectErrors(page);
   await page.goto("/");
 
   await expect(
-    page.getByRole("heading", {
-      level: 1,
-      name: /Pequeñas apps\. Grandes superpoderes\./,
-    }),
+    page.getByRole("heading", { level: 1, name: /Pequeñas apps\. Grandes superpoderes\./ }),
   ).toBeVisible();
-  await expect(page.locator("article[aria-labelledby]")).toHaveCount(10);
-  await expect(
-    page.getByRole("link", { name: "Abrir sbtfix en GitHub" }),
-  ).toHaveAttribute("href", "https://github.com/htsecurity/sbtfix");
-  await expect(
-    page.getByRole("link", { name: "Abrir GTA-VI-Save-Lab en GitHub" }),
-  ).toHaveAttribute(
-    "href",
-    "https://github.com/htsecurity/GTA-VI-Save-Lab",
+  await expect(page.getByRole("group", { name: KEYBOARD_ES }).getByRole("button")).toHaveCount(
+    14, // 12 apps, sound and shortcuts
   );
+  await expect(page.locator("article[aria-labelledby]")).toHaveCount(12);
+  await expect(page.getByRole("link", { name: "Abrir sbtfix en GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/htsecurity/sbtfix",
+  );
+  await expect(
+    page.getByRole("link", { name: "Abrir GTA VI Save Lab en GitHub" }),
+  ).toHaveAttribute("href", "https://github.com/htsecurity/GTA-VI-Save-Lab");
 
-  // freevibe has no release files: its main button opens the install steps.
+  // freevibe has only prereleases: its main button opens the install steps.
   const freevibe = page.locator('article[aria-labelledby="freevibe-title"]');
   await expect(freevibe.getByRole("link", { name: "Instalar" })).toHaveAttribute(
     "href",
@@ -35,152 +44,222 @@ test("renders the portfolio and its ten projects", async ({ page }) => {
       .locator('article[aria-labelledby="sbtfix-title"]')
       .getByRole("link", { name: "Descargar" }),
   ).toHaveAttribute("href", "https://github.com/htsecurity/sbtfix/releases/latest");
-  expect(pageErrors).toEqual([]);
+  expect(errors).toEqual([]);
 });
 
-// AbueloOS ships no APK: its main button opens the README, which starts
-// with the 1-minute video.
-test("sends the AbueloOS card to its README video in both languages", async ({
-  page,
-}) => {
+test("a key opens its app, from the screen or from the real keyboard", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/");
+  const keyboard = page.getByRole("group", { name: KEYBOARD_ES });
+
+  await keyboard.getByRole("button", { name: "sbtfix" }).click();
+  await expect(keyboard.getByRole("button", { name: "sbtfix" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(activeSheet(page)).toContainText("Tus auriculares Sony");
+  await expect(
+    page.locator("#hero-sheet").getByRole("link", { name: "Descargar" }),
+  ).toHaveAttribute("href", "https://github.com/htsecurity/sbtfix/releases/latest");
+
+  await page.keyboard.press("g");
+  await expect(keyboard.getByRole("button", { name: "ghostbill" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(keyboard.getByRole("button", { name: "sbtfix" })).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  await expect(activeSheet(page)).toContainText("Claude Code, Codex y OpenCode");
+
+  // Letters with a modifier belong to the browser, not to the keyboard.
+  await page.keyboard.press("Control+a");
+  await expect(keyboard.getByRole("button", { name: "ghostbill" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  expect(errors).toEqual([]);
+});
+
+test("the shortcuts key turns single-letter shortcuts off and remembers it", async ({ page }) => {
+  await page.goto("/");
+  const keyboard = page.getByRole("group", { name: KEYBOARD_ES });
+  const shortcuts = keyboard.getByRole("button", { name: "Abrir apps con una letra del teclado" });
+
+  await keyboard.getByRole("button", { name: "MacVibe" }).click();
+  await shortcuts.click();
+  await expect(shortcuts).toHaveAttribute("aria-pressed", "false");
+
+  await page.keyboard.press("s");
+  await expect(keyboard.getByRole("button", { name: "MacVibe" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+
+  await page.reload();
+  await expect(
+    page
+      .getByRole("group", { name: KEYBOARD_ES })
+      .getByRole("button", { name: "Abrir apps con una letra del teclado" }),
+  ).toHaveAttribute("aria-pressed", "false");
+});
+
+test("the sound key is off until it is pressed", async ({ page }) => {
+  await page.goto("/");
+  const sound = page
+    .getByRole("group", { name: KEYBOARD_ES })
+    .getByRole("button", { name: "Sonido de las teclas" });
+
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
+  await sound.click();
+  await expect(sound).toHaveAttribute("aria-pressed", "true");
+  await expect(sound).toContainText("Sonido: sí");
+});
+
+test("sends AbueloOS to its README video in both languages", async ({ page }) => {
   const cases = [
     {
       path: "/",
-      label: "Ver el vídeo",
-      openOnGitHub: "Abrir AbueloOS en GitHub",
-      headline: "Un móvil que tus abuelos sí saben usar.",
+      title: "Un móvil que tus abuelos sí saben usar.",
+      video: "Ver el vídeo (1 min)",
+      tileVideo: "Ver el vídeo",
       download: "Descargar",
+      openOnGitHub: "Abrir AbueloOS en GitHub",
     },
     {
       path: "/en/",
-      label: "Watch the video",
-      openOnGitHub: "Open AbueloOS on GitHub",
-      headline: "A phone your grandparents can actually use.",
+      title: "A phone your grandparents can actually use.",
+      video: "Watch the video (1 min)",
+      tileVideo: "Watch the video",
       download: "Download",
+      openOnGitHub: "Open AbueloOS on GitHub",
     },
   ];
 
-  for (const { path, label, openOnGitHub, headline, download } of cases) {
+  for (const { path, title, video, tileVideo, download, openOnGitHub } of cases) {
     await page.goto(path);
-    const abueloos = page.locator(
-      'article[aria-labelledby="movil-abuelos-title"]',
-    );
+    const section = page.locator("#abueloos");
 
-    await expect(
-      abueloos.getByRole("heading", { level: 3, name: headline }),
-    ).toBeVisible();
-    await expect(abueloos.getByRole("link", { name: label })).toHaveAttribute(
+    await expect(section.getByRole("heading", { level: 2, name: title })).toBeVisible();
+    await expect(section.getByRole("link", { name: video })).toHaveAttribute(
       "href",
       "https://github.com/htsecurity/movil-abuelos#readme",
     );
-    await expect(abueloos.getByRole("link", { name: download })).toHaveCount(0);
-    await expect(
-      abueloos.getByRole("link", { name: openOnGitHub }),
-    ).toHaveAttribute("href", "https://github.com/htsecurity/movil-abuelos");
 
-    // Search results and link previews name it too.
+    const tile = page.locator('article[aria-labelledby="movil-abuelos-title"]');
+    await expect(tile.getByRole("link", { name: tileVideo })).toHaveAttribute(
+      "href",
+      "https://github.com/htsecurity/movil-abuelos#readme",
+    );
+    await expect(tile.getByRole("link", { name: download })).toHaveCount(0);
+    await expect(tile.getByRole("link", { name: openOnGitHub })).toHaveAttribute(
+      "href",
+      "https://github.com/htsecurity/movil-abuelos",
+    );
+
+    // Search results and link previews name the projects too.
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
-      /freevibe, AbueloOS, header-replay/,
+      /AbueloOS, freevibe, ghostbill/,
     );
-    await expect(page.locator('meta[name="keywords"]')).toHaveAttribute(
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
       "content",
-      /AbueloOS/,
+      /Android/,
     );
-    await expect(
-      page.locator('meta[property="og:description"]'),
-    ).toHaveAttribute("content", /Android/);
   }
+});
+
+test("copies the freevibe install command", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const section = page.locator("#freevibe");
+
+  await section.getByRole("button", { name: "Copiar el comando" }).click();
+  await expect(section.getByRole("status")).toHaveText("Copiado");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "npx github:htsecurity/freevibe",
+  );
+});
+
+test("filters the app list by topic", async ({ page }) => {
+  await page.goto("/");
+  const tools = page.locator("#tools");
+
+  await tools.getByRole("button", { name: /^Seguridad/ }).click();
+  await expect(tools.locator("article")).toHaveCount(2);
+  await expect(tools.getByRole("heading", { level: 3, name: "llm-web-guard" })).toBeVisible();
+  await expect(tools.getByRole("status")).toHaveText("Se muestran 2 apps");
+
+  await tools.getByRole("button", { name: /^Todas/ }).click();
+  await expect(tools.locator("article")).toHaveCount(12);
 });
 
 test.describe("English site in an English browser", () => {
   test.use({ locale: "en-US" });
 
-  test("renders the English site and switches back to Spanish", async ({
-    page,
-  }) => {
-    const pageErrors: string[] = [];
-    page.on("pageerror", (error) => pageErrors.push(error.message));
-
+  test("renders the English site and switches back to Spanish", async ({ page }) => {
+    const errors = collectErrors(page);
     await page.goto("/en/");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: /Small apps\. Big superpowers\./,
-      }),
+      page.getByRole("heading", { level: 1, name: /Small apps\. Big superpowers\./ }),
     ).toBeVisible();
-    await expect(page.locator("article[aria-labelledby]")).toHaveCount(10);
-    await expect(
-      page.getByRole("link", { name: "Open sbtfix on GitHub" }),
-    ).toHaveAttribute("href", "https://github.com/htsecurity/sbtfix");
-    await expect(
-      page
-        .locator('article[aria-labelledby="freevibe-title"]')
-        .getByRole("link", { name: "Install" }),
-    ).toHaveAttribute("href", "https://github.com/htsecurity/freevibe#quick-start");
+    await expect(page.locator("article[aria-labelledby]")).toHaveCount(12);
+    await expect(page.getByRole("link", { name: "Open sbtfix on GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/htsecurity/sbtfix",
+    );
 
-    await page.getByRole("link", { name: "Cambiar a español" }).click();
+    await page.getByRole("group", { name: KEYBOARD_EN }).getByRole("button", { name: "freevibe" }).click();
+    await expect(page.locator("#hero-sheet").getByRole("link", { name: "Install" })).toHaveAttribute(
+      "href",
+      "https://github.com/htsecurity/freevibe#quick-start",
+    );
 
+    await page.getByRole("banner").getByRole("link", { name: "Cambiar a español" }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
-    await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: /Pequeñas apps\. Grandes superpoderes\./,
-      }),
-    ).toBeVisible();
-    expect(pageErrors).toEqual([]);
-  });
-
-  test("switches language from the English mobile menu", async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto("/en/");
-
-    await page.getByRole("button", { name: "Open menu" }).click();
-    const navigation = page.getByRole("navigation", {
-      name: "Mobile navigation",
-    });
-    await expect(
-      navigation.getByRole("link", { name: "Projects" }),
-    ).toBeVisible();
-
-    await page.getByRole("link", { name: "Cambiar a español" }).click();
-
-    await expect(page.locator("html")).toHaveAttribute("lang", "es");
-    await expect(
-      page.getByRole("button", { name: "Abrir menú" }),
-    ).toBeVisible();
+    expect(errors).toEqual([]);
   });
 });
 
-test("opens and closes the mobile navigation", async ({ page }) => {
+test("switches language from a phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
 
-  const menuButton = page.getByRole("button", { name: "Abrir menú" });
-  await menuButton.click();
+  await page.getByRole("banner").getByRole("link", { name: "Switch to English" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(
-    page.getByRole("navigation", { name: "Navegación móvil" }),
+    page.getByRole("banner").getByRole("link", { name: "Cambiar a español" }),
   ).toBeVisible();
-
-  await page
-    .getByRole("navigation", { name: "Navegación móvil" })
-    .getByRole("link", { name: "Proyectos" })
-    .click();
-
-  await expect(
-    page.getByRole("navigation", { name: "Navegación móvil" }),
-  ).toBeHidden();
-  await expect(page.locator("#proyectos")).toBeInViewport();
 });
 
-test("has no horizontal overflow at mobile, tablet and desktop widths", async ({
-  page,
-}) => {
+test.describe("with reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("shows the keys at once and never presses one by itself", async ({ page }) => {
+    await page.goto("/");
+    const keyboard = page.getByRole("group", { name: KEYBOARD_ES });
+
+    await expect(keyboard.getByRole("button", { name: "AbueloOS" })).toBeVisible();
+    expect(
+      await keyboard
+        .getByRole("button", { name: "AbueloOS" })
+        .evaluate((node) => getComputedStyle(node).animationName),
+    ).toBe("none");
+    await page.waitForTimeout(3200);
+    await expect(keyboard.getByRole("button", { name: "AbueloOS" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+});
+
+test("has no horizontal overflow at mobile, tablet and desktop widths", async ({ page }) => {
   for (const path of ["/", "/en/"]) {
-    for (const width of [375, 768, 1440]) {
+    for (const width of [320, 375, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
@@ -188,9 +267,22 @@ test("has no horizontal overflow at mobile, tablet and desktop widths", async ({
       const dimensions = await page.evaluate(() => ({
         viewport: window.innerWidth,
         document: document.documentElement.scrollWidth,
+        // Sections clip their own overflow, so the page width alone can hide
+        // a column that is wider than the screen. Measure every element,
+        // except the install command's own scroller and hidden key tooltips.
+        widest: Math.max(
+          ...[...document.querySelectorAll("main *")]
+            .filter((element) => !element.closest(".command-text, .key-tip"))
+            .map((element) => element.getBoundingClientRect().right),
+        ),
       }));
 
-      expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+      expect(dimensions.document, `${path} at ${width}px`).toBeLessThanOrEqual(
+        dimensions.viewport,
+      );
+      expect(dimensions.widest, `${path} content at ${width}px`).toBeLessThanOrEqual(
+        dimensions.viewport + 1,
+      );
     }
   }
 });

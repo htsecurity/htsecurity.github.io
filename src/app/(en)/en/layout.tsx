@@ -1,24 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { atkinson, atkinsonMono } from "../../fonts";
 import "../../globals.css";
-
-const atkinson = localFont({
-  src: [
-    { path: "../../fonts/atkinson-hyperlegible-next-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "../../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2", weight: "700", style: "normal" },
-    { path: "../../fonts/atkinson-hyperlegible-next-latin-800-normal.woff2", weight: "800", style: "normal" },
-  ],
-  variable: "--font-atkinson",
-  display: "swap",
-});
-
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  variable: "--font-dm-mono",
-  weight: ["300", "400", "500"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://htsecurity.github.io"),
@@ -27,15 +9,17 @@ export const metadata: Metadata = {
     template: "%s · htsecurity",
   },
   description:
-    "Open-source tools for Android, macOS, Linux, PS5 and developers. Discover freevibe, AbueloOS, header-replay, llm-web-guard, ipp-doctor, cups-support-bundle, sbtfix, MacVibe, HTransferPS5 and GTA VI Save Lab.",
+    "Open-source tools for Android, macOS, Linux, PS5 and developers. Discover AbueloOS, freevibe, ghostbill, Downloady, llm-web-guard, header-replay, sbtfix, MacVibe, HTransferPS5, GTA VI Save Lab, ipp-doctor and cups-support-bundle.",
   applicationName: "htsecurity",
   authors: [{ name: "htsecurity", url: "https://github.com/htsecurity" }],
   creator: "htsecurity",
   keywords: [
     "htsecurity",
     "open source",
-    "freevibe",
     "AbueloOS",
+    "freevibe",
+    "ghostbill",
+    "Downloady",
     "movil-abuelos",
     "phone for seniors",
     "Android",
@@ -93,7 +77,7 @@ export default function EnglishRootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${atkinson.variable} ${dmMono.variable}`}>
+    <html lang="en" className={`${atkinson.variable} ${atkinsonMono.variable}`}>
       <body>{children}</body>
     </html>
   );

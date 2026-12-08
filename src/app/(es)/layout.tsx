@@ -1,24 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { atkinson, atkinsonMono } from "../fonts";
 import "../globals.css";
-
-const atkinson = localFont({
-  src: [
-    { path: "../fonts/atkinson-hyperlegible-next-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2", weight: "700", style: "normal" },
-    { path: "../fonts/atkinson-hyperlegible-next-latin-800-normal.woff2", weight: "800", style: "normal" },
-  ],
-  variable: "--font-atkinson",
-  display: "swap",
-});
-
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  variable: "--font-dm-mono",
-  weight: ["300", "400", "500"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://htsecurity.github.io"),
@@ -27,15 +9,17 @@ export const metadata: Metadata = {
     template: "%s · htsecurity",
   },
   description:
-    "Herramientas de código abierto para Android, macOS, Linux, PS5 y desarrolladores. Descubre freevibe, AbueloOS, header-replay, llm-web-guard, ipp-doctor, cups-support-bundle, sbtfix, MacVibe, HTransferPS5 y GTA VI Save Lab.",
+    "Herramientas de código abierto para Android, macOS, Linux, PS5 y desarrolladores. Descubre AbueloOS, freevibe, ghostbill, Downloady, llm-web-guard, header-replay, sbtfix, MacVibe, HTransferPS5, GTA VI Save Lab, ipp-doctor y cups-support-bundle.",
   applicationName: "htsecurity",
   authors: [{ name: "htsecurity", url: "https://github.com/htsecurity" }],
   creator: "htsecurity",
   keywords: [
     "htsecurity",
     "código abierto",
-    "freevibe",
     "AbueloOS",
+    "freevibe",
+    "ghostbill",
+    "Downloady",
     "movil-abuelos",
     "móvil para mayores",
     "Android",
@@ -93,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${atkinson.variable} ${dmMono.variable}`}>
+    <html lang="es" className={`${atkinson.variable} ${atkinsonMono.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -1,10 +1,15 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  categories,
   fallbackProjects,
   getFallbackProjects,
   mergeRepositories,
   type Repository,
 } from "./projects";
+
+const PUBLIC_DIR = join(process.cwd(), "public");
 
 function repository(overrides: Partial<Repository>): Repository {
   return {
@@ -20,161 +25,122 @@ function repository(overrides: Partial<Repository>): Repository {
   };
 }
 
-describe("project repository data", () => {
-  it("keeps the ten original projects in the curated fallback", () => {
-    expect(fallbackProjects).toHaveLength(10);
+describe("project catalogue", () => {
+  it("lists the twelve projects with AbueloOS and freevibe first", () => {
     expect(fallbackProjects.map((project) => project.slug)).toEqual([
-      "freevibe",
       "movil-abuelos",
-      "header-replay",
+      "freevibe",
+      "ghostbill",
       "llm-web-guard",
-      "ipp-doctor",
-      "cups-support-bundle",
+      "header-replay",
       "sbtfix",
       "macvibe",
+      "downloady",
       "HTransferPS5",
       "GTA-VI-Save-Lab",
+      "ipp-doctor",
+      "cups-support-bundle",
     ]);
+    expect(
+      fallbackProjects.filter((project) => project.flagship).map((project) => project.name),
+    ).toEqual(["AbueloOS", "freevibe"]);
   });
 
+  it("gives every project its own single letter on the keyboard", () => {
+    const hotkeys = fallbackProjects.map((project) => project.hotkey);
+
+    expect(new Set(hotkeys).size).toBe(hotkeys.length);
+    for (const hotkey of hotkeys) expect(hotkey).toMatch(/^[A-Z]$/);
+    expect(fallbackProjects.find((project) => project.hotkey === "A")?.name).toBe("AbueloOS");
+    expect(fallbackProjects.find((project) => project.hotkey === "F")?.name).toBe("freevibe");
+  });
+
+  it("puts every project in a known category, and every category has a project", () => {
+    for (const project of fallbackProjects) expect(categories).toContain(project.category);
+    for (const category of categories) {
+      expect(fallbackProjects.some((project) => project.category === category)).toBe(true);
+    }
+  });
+
+  it("ships an icon for every project", () => {
+    for (const project of fallbackProjects) {
+      expect(existsSync(join(PUBLIC_DIR, project.icon)), project.icon).toBe(true);
+    }
+  });
+
+  it("points every main button inside the project's own repository", () => {
+    for (const project of fallbackProjects) {
+      expect(project.repository).toBe(`https://github.com/htsecurity/${project.slug}`);
+      expect(project.action.href.startsWith(project.repository)).toBe(true);
+    }
+  });
+
+  it("sends AbueloOS to its README video and freevibe to its install steps", () => {
+    for (const locale of ["es", "en"] as const) {
+      const [abueloos, freevibe] = getFallbackProjects(locale);
+
+      // AbueloOS's release has no APK; the README opens with the video.
+      expect(abueloos?.action).toEqual({
+        kind: "video",
+        href: "https://github.com/htsecurity/movil-abuelos#readme",
+      });
+      // freevibe has only prereleases, so /releases/latest would 404.
+      expect(freevibe?.action).toEqual({
+        kind: "install",
+        href: "https://github.com/htsecurity/freevibe#quick-start",
+      });
+    }
+  });
+
+  it("localizes the copy", () => {
+    const [abueloosEs] = getFallbackProjects("es");
+    const [abueloosEn] = getFallbackProjects("en");
+
+    expect(abueloosEs?.tagline).toContain("abuelos");
+    expect(abueloosEs?.platform).toContain("iPhone y Android");
+    expect(abueloosEn?.tagline).toContain("grandparents");
+    expect(abueloosEn?.platform).toContain("iPhone and Android");
+  });
+});
+
+describe("live repository data", () => {
   it("updates stars, forks and language from GitHub", () => {
     const projects = mergeRepositories([
       repository({ stargazers_count: 42, forks_count: 7, language: "Swift" }),
     ]);
 
     expect(projects.find((project) => project.slug === "sbtfix")).toMatchObject({
-      slug: "sbtfix",
       stars: 42,
       forks: 7,
       language: "Swift",
     });
   });
 
-  it("does not replace an original project with a fork", () => {
+  it("matches repository names without caring about case", () => {
     const projects = mergeRepositories([
-      repository({ fork: true, stargazers_count: 999 }),
+      repository({ name: "MacVibe", stargazers_count: 5 }),
     ]);
+
+    expect(projects.find((project) => project.slug === "macvibe")?.stars).toBe(5);
+  });
+
+  it("does not replace an original project with a fork", () => {
+    const projects = mergeRepositories([repository({ fork: true, stargazers_count: 999 })]);
 
     expect(projects.find((project) => project.slug === "sbtfix")?.stars).toBe(10);
   });
 
-  it("uses curated values when a repository is missing", () => {
+  it("keeps the curated licence when GitHub reports NOASSERTION", () => {
     const projects = mergeRepositories([
-      repository({ name: "unrelated", stargazers_count: 999 }),
+      repository({ name: "HTransferPS5", license: { spdx_id: "NOASSERTION" } }),
     ]);
+
+    expect(projects.find((project) => project.slug === "HTransferPS5")?.license).toBe("GPL-3.0");
+  });
+
+  it("uses curated values when a repository is missing", () => {
+    const projects = mergeRepositories([repository({ name: "unrelated", stargazers_count: 999 })]);
 
     expect(projects).toEqual(fallbackProjects);
-  });
-
-  it("keeps the freevibe card copy in Spanish for the Spanish site", () => {
-    const projects = getFallbackProjects("es");
-
-    expect(projects[0]).toMatchObject({
-      slug: "freevibe",
-      eyebrow: "TODAS LAS IA GRATIS, UN PROGRAMA",
-      headline: "Todas las IA gratis para programar, en un solo programa.",
-      platform: "CLI · Agente de código · 10 fuentes de IA",
-      tags: ["IA gratis", "Agente de código", "Vibecoding"],
-    });
-  });
-
-  it("sends freevibe's main button to the install steps, not a release", () => {
-    for (const locale of ["es", "en"] as const) {
-      const freevibe = getFallbackProjects(locale)[0];
-
-      expect(freevibe).toMatchObject({
-        slug: "freevibe",
-        action: "install",
-        release: "https://github.com/htsecurity/freevibe#quick-start",
-      });
-      expect(freevibe.release).not.toContain("/releases");
-    }
-    expect(
-      getFallbackProjects("es").filter((project) => project.action === "install"),
-    ).toHaveLength(1);
-  });
-
-  it("keeps the AbueloOS card copy in Spanish for the Spanish site", () => {
-    const abueloos = getFallbackProjects("es")[1];
-
-    expect(abueloos).toMatchObject({
-      slug: "movil-abuelos",
-      shortName: "AbueloOS",
-      eyebrow: "LA FAMILIA, A UN TOQUE",
-      headline: "Un móvil que tus abuelos sí saben usar.",
-      repository: "https://github.com/htsecurity/movil-abuelos",
-      license: "MIT",
-      tags: ["Mayores", "Familia", "Accesibilidad"],
-      image: "/projects/abueloos-banner.png",
-      icon: "/projects/abueloos-icon.png",
-      visual: "abueloos",
-    });
-    expect(abueloos.description).toContain("iPhone o Android");
-    expect(abueloos.description).toContain("(MIT)");
-  });
-
-  it("localizes the AbueloOS card for the English site", () => {
-    const abueloos = getFallbackProjects("en")[1];
-
-    expect(abueloos).toMatchObject({
-      slug: "movil-abuelos",
-      shortName: "AbueloOS",
-      eyebrow: "FAMILY, ONE TAP AWAY",
-      headline: "A phone your grandparents can actually use.",
-      tags: ["Seniors", "Family", "Accessibility"],
-    });
-    expect(abueloos.description).toContain("iPhone or Android");
-    expect(abueloos.description).toContain("(MIT)");
-  });
-
-  it("sends AbueloOS's main button to the README video, not a release", () => {
-    for (const locale of ["es", "en"] as const) {
-      const abueloos = getFallbackProjects(locale)[1];
-
-      expect(abueloos).toMatchObject({
-        slug: "movil-abuelos",
-        action: "video",
-        release: "https://github.com/htsecurity/movil-abuelos#readme",
-      });
-      expect(abueloos.release).not.toContain("/releases");
-    }
-  });
-
-  it("takes AbueloOS's live stars from the movil-abuelos repository", () => {
-    const projects = mergeRepositories([
-      repository({
-        name: "movil-abuelos",
-        html_url: "https://github.com/htsecurity/movil-abuelos",
-        stargazers_count: 512,
-        forks_count: 31,
-        language: "Java",
-      }),
-    ]);
-
-    expect(
-      projects.find((project) => project.slug === "movil-abuelos"),
-    ).toMatchObject({ stars: 512, forks: 31, language: "Java", license: "MIT" });
-  });
-
-  it("localizes the curated copy for the English site", () => {
-    const projects = getFallbackProjects("en");
-
-    expect(projects[0]).toMatchObject({
-      slug: "freevibe",
-      eyebrow: "EVERY FREE AI, ONE PROGRAM",
-      headline: "Every free AI for coding, in one program.",
-      platform: "CLI · Coding agent · 10 AI sources",
-      tags: ["Free AI", "Coding agent", "Vibecoding"],
-    });
-    expect(
-      projects.find((project) => project.slug === "header-replay"),
-    ).toMatchObject({
-      slug: "header-replay",
-      headline: "Test your headers before you break production.",
-      imageAlt: "header-replay report with before-and-after screenshots",
-    });
-    expect(
-      projects.find((project) => project.slug === "cups-support-bundle")?.tags,
-    ).toContain("Privacy");
   });
 });
