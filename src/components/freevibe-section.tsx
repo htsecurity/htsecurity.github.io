@@ -1,7 +1,7 @@
 import Image, { getImageProps } from "next/image";
 import { BookOpen, Gift, MessageCircle, Repeat, ShieldCheck, Tag } from "lucide-react";
 import { CopyCommand } from "@/components/copy-command";
-import { GitHubIcon } from "@/components/brand";
+import { GitHubIcon, YouTubeIcon } from "@/components/brand";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
 
@@ -9,6 +9,11 @@ const COMMAND = "npx github:htsecurity/freevibe";
 const FACT_ICONS = [Gift, Repeat, ShieldCheck] as const;
 const DEMO_WIDTH = 637;
 const DEMO_HEIGHT = 444;
+// The v0.2.0 video tutorial on YouTube, recorded in each language.
+const TUTORIAL_URLS: Record<Locale, string> = {
+  es: "https://youtu.be/wOt-kT0huo8",
+  en: "https://youtu.be/KeApv_OvuEQ",
+};
 
 type FreevibeSectionProps = { project: Project; locale: Locale };
 
@@ -23,6 +28,7 @@ export function FreevibeSection({ project, locale }: FreevibeSectionProps) {
     unoptimized: true,
   });
   const links = [
+    { href: TUTORIAL_URLS[locale], label: t.tutorial, Icon: YouTubeIcon },
     { href: `${project.repository}/releases/tag/v0.2.0`, label: t.release, Icon: Tag },
     { href: `${project.repository}/discussions`, label: t.feedback, Icon: MessageCircle },
   ];

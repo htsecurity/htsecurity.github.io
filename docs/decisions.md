@@ -24,3 +24,4 @@
 - 2026-12-08: A bilingual global 404 ("Esta tecla no hace nada") replaces Next's default English page. It needs Next's experimental globalNotFound flag because the site has two root layouts.
 - 2026-12-08: Playwright accepts PLAYWRIGHT_BASE_URL to test an already-running server. Parallel runs against the local static export need scripts/serve.py (entry below).
 - 2026-12-08: The static preview uses scripts/serve.py (standard library, 128-connection queue, serves 404.html) instead of `python3 -m http.server`, whose 5-connection queue reset the page's parallel requests and made e2e runs fail at random.
+- 2026-12-08: The freevibe section links the v0.2.0 YouTube tutorial first among its small links: the Spanish video on the Spanish site, the English one on /en/. The URLs sit in the component, since the dictionaries hold only text.

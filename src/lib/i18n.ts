@@ -69,6 +69,7 @@ export type Dictionary = {
     requirement: string;
     facts: Principle[];
     quickStart: string;
+    tutorial: string;
     release: string;
     feedback: string;
     code: string;
@@ -204,6 +205,7 @@ const es: Dictionary = {
       },
     ],
     quickStart: "Guía rápida",
+    tutorial: "Mira el tutorial (3:58)",
     release: "Versión 0.2.0",
     feedback: "Dar tu opinión",
     code: "Código en GitHub",
@@ -357,6 +359,7 @@ const en: Dictionary = {
       },
     ],
     quickStart: "Quick start",
+    tutorial: "Watch the tutorial (3:58)",
     release: "Version 0.2.0",
     feedback: "Share feedback",
     code: "Code on GitHub",

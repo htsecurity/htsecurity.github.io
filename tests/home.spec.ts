@@ -202,6 +202,21 @@ test("copies the freevibe install command", async ({ page, context }) => {
   expect(await demoSource(page)).toMatch(/\/freevibe\/demo-es\.svg$/);
 });
 
+test("links the freevibe video tutorial in each site's language", async ({ page }) => {
+  const tutorials = [
+    { path: "/", name: "Mira el tutorial (3:58)", href: "https://youtu.be/wOt-kT0huo8" },
+    { path: "/en/", name: "Watch the tutorial (3:58)", href: "https://youtu.be/KeApv_OvuEQ" },
+  ];
+
+  for (const { path, name, href } of tutorials) {
+    await page.goto(path);
+    await expect(page.locator("#freevibe").getByRole("link", { name })).toHaveAttribute(
+      "href",
+      href,
+    );
+  }
+});
+
 test("filters the app list by topic", async ({ page }) => {
   await page.goto("/");
   const tools = page.locator("#tools");
