@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://htsecurity.github.io/sitemap.xml
