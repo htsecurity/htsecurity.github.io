@@ -985,6 +985,22 @@ span.key {
   font-size: 0.85rem;
 }
 
+.abuelo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.abuelo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  color: var(--color-abuelo-night);
+  font-weight: 700;
+}
+
 .abuelo-waitlist {
   margin-top: 3.5rem;
   font-size: 1.15rem;

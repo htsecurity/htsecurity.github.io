@@ -3,7 +3,7 @@ import type { ActionKind, Category } from "./projects";
 export type Locale = "es" | "en";
 
 type Step = {
-  screen: "home" | "call" | "medicine" | "family-status" | "family-buttons";
+  screen: "home" | "call" | "incoming-call" | "family-medicines" | "family-buttons";
   /** Whose phone the screenshot comes from. */
   phone: "theirs" | "yours";
   title: string;
@@ -50,6 +50,7 @@ export type Dictionary = {
     intro: string;
     chips: string[];
     video: string;
+    installTutorial: string;
     site: string;
     code: string;
     phones: Record<Step["phone"], string>;
@@ -137,7 +138,8 @@ const es: Dictionary = {
     intro:
       "AbueloOS convierte un Android normal en un teléfono con botones enormes, las caras de la familia arriba y nada que se pueda romper o desconfigurar. Desde tu móvil ves cómo está y le cambias lo que haga falta.",
     chips: ["Gratis", "Licencia MIT", "Android 9 o superior"],
-    video: "Ver el vídeo (1 min)",
+    video: "Ver el vídeo (1:11)",
+    installTutorial: "Mira cómo se instala (5:39)",
     site: "Web y lista de espera",
     code: "Código en GitHub",
     phones: { theirs: "En su móvil", yours: "En el tuyo" },
@@ -146,36 +148,36 @@ const es: Dictionary = {
         screen: "home",
         phone: "theirs",
         title: "Botones enormes, con dibujos.",
-        text: "Llamar, Fotos, Cámara y Radio, y arriba las caras de la familia. Un botón solo responde si se aprieta de verdad, así que un roce no abre nada.",
-        alt: "Pantalla de inicio de AbueloOS con tres caras de la familia y los botones Llamar, Fotos, Cámara y Radio",
+        text: "La hora y el día bien grandes, las caras de la familia arriba y seis botones: Llamar, Fotos, Preguntar, Radio, Cámara y Más cosas. Un botón solo responde si se aprieta de verdad, así que un roce no abre nada.",
+        alt: "Pantalla de inicio de AbueloOS: la hora y el día, las caras de Paco, Pilar y Manolo y los botones Llamar, Fotos, Preguntar, Radio, Cámara y Más cosas",
       },
       {
         screen: "call",
         phone: "theirs",
         title: "Llamar es tocar una cara.",
-        text: "Hijos, nietos o casa, con letra gigante y manos libres al contestar. Si llama alguien marcado como «descolgar solo», lo anuncia en voz alta y descuelga.",
-        alt: "Pantalla «¿A quién llamamos?» con botones grandes para Hijos, Nietos y Casa",
+        text: "Cada persona sale con su foto, su nombre y quién es, en letra gigante. Un toque en Llamar y ya está; para cualquier otro número, Marcar un número.",
+        alt: "Pantalla Llamar con Paco (hijo), Pilar (hija) y Manolo (hermano), cada uno con su foto y un botón verde Llamar, y debajo Marcar un número y Volver al inicio",
       },
       {
-        screen: "medicine",
+        screen: "incoming-call",
         phone: "theirs",
-        title: "Las medicinas, a su hora.",
-        text: "Un aviso a pantalla completa pregunta «¿Te la has tomado ya?». Un botón para decir que sí y otro para que vuelva a avisar en 15 minutos.",
-        alt: "Recordatorio de medicina a pantalla completa con los botones «Sí, ya me la tomé» y «Avísame en 15 minutos»",
+        title: "Cuando le llaman, sabe quién es.",
+        text: "Salen la cara y el nombre de quien llama, con dos botones que no tienen pérdida, y contesta en manos libres. Si llama alguien marcado como «descolgar solo», lo anuncia en voz alta y descuelga.",
+        alt: "Llamada entrante de Pilar, su hija, con su foto y los botones Contestar, en verde, y No contestar, en rojo",
       },
       {
-        screen: "family-status",
+        screen: "family-medicines",
         phone: "yours",
-        title: "Ves cómo está, sin llamar.",
-        text: "AbueloOS Familia, para iPhone o Android, enseña su batería, si ya ha usado el móvil hoy y, si lo permite, dónde está.",
-        alt: "AbueloOS Familia en iPhone: batería al 100 %, despierto hoy y en casa",
+        title: "Las medicinas, a su hora.",
+        text: "En AbueloOS Familia, para iPhone o Android, apuntas sus pastillas y a qué hora. A esa hora su móvil le avisa a pantalla completa, con un botón para decir que ya se la ha tomado y otro para que le vuelva a avisar en 15 minutos.",
+        alt: "AbueloOS Familia en Android, en modo prueba: dos avisos al día para Manolo, la pastilla del colesterol a las 08:00 y la de la tensión a las 20:00, y arriba la batería de cada familiar",
       },
       {
         screen: "family-buttons",
         phone: "yours",
         title: "Y le cambias lo que haga falta.",
         text: "Contactos, medicinas y los botones de su pantalla, con vista previa en directo. Los cambios llegan a su móvil en el siguiente sincronizado, cada 3 minutos.",
-        alt: "AbueloOS Familia en iPhone: vista previa de su pantalla e interruptores para Radio, Mi banco y WhatsApp",
+        alt: "AbueloOS Familia en iPhone: vista previa de la pantalla de inicio de Manolo con Llamar, WhatsApp, Fotos, Preguntar, Radio y Más cosas",
       },
     ],
     screenshotsNote: "Capturas reales con datos de ejemplo.",
@@ -293,7 +295,8 @@ const en: Dictionary = {
     intro:
       "AbueloOS turns a regular Android phone into one with huge buttons, the family's faces at the top and nothing to break or change by accident. From your own phone you see how they're doing and change what they need.",
     chips: ["Free", "MIT licence", "Android 9 or later"],
-    video: "Watch the video (1 min)",
+    video: "Watch the video (1:11)",
+    installTutorial: "Watch how to install it, in Spanish (5:39)",
     site: "Website and waitlist",
     code: "Code on GitHub",
     phones: { theirs: "On their phone", yours: "On yours" },
@@ -302,36 +305,36 @@ const en: Dictionary = {
         screen: "home",
         phone: "theirs",
         title: "Huge buttons, with pictures.",
-        text: "Call, Photos, Camera and Radio, with the family's faces at the top. A button only responds to a real press, so a brush of the finger opens nothing.",
-        alt: "AbueloOS home screen with three family faces and the Call, Photos, Camera and Radio buttons",
+        text: "The time and day in big letters, the family's faces at the top and six buttons: Call, Photos, Ask, Radio, Camera and More. A button only responds to a real press, so a brush of the finger opens nothing.",
+        alt: "AbueloOS home screen: the time and day, the faces of Paco, Pilar and Manolo, and the Call, Photos, Ask, Radio, Camera and More buttons",
       },
       {
         screen: "call",
         phone: "theirs",
         title: "Calling is tapping a face.",
-        text: "Children, grandchildren or home, in giant letters and on speaker when they answer. When someone marked as “auto-answer” calls, it says who it is out loud and picks up.",
-        alt: "The “Who shall we call?” screen with big buttons for children, grandchildren and home",
+        text: "Each person has their photo, their name and who they are, in giant letters. One tap on Call and that's it; for any other number, Dial a number.",
+        alt: "The Call screen with Paco (son), Pilar (daughter) and Manolo (brother), each with their photo and a green Call button, and below them Dial a number and Back to home",
       },
       {
-        screen: "medicine",
+        screen: "incoming-call",
         phone: "theirs",
-        title: "Medicines, right on time.",
-        text: "A full-screen reminder asks “Have you taken it yet?”. One button says yes, the other reminds them again in 15 minutes.",
-        alt: "Full-screen medicine reminder with the buttons “Yes, I took it” and “Remind me in 15 minutes”",
+        title: "When someone calls, they know who it is.",
+        text: "The caller's face and name fill the screen, with two buttons you can't miss, and it answers on speaker. When someone marked as “auto-answer” calls, it says who it is out loud and picks up.",
+        alt: "Incoming call from Pilar, their daughter, with her photo and the buttons Answer, in green, and Don't answer, in red",
       },
       {
-        screen: "family-status",
+        screen: "family-medicines",
         phone: "yours",
-        title: "See how they are, without calling.",
-        text: "AbueloOS Family, for iPhone or Android, shows their battery, whether they've used the phone today and, if they allow it, where they are.",
-        alt: "AbueloOS Family on iPhone: battery at 100%, awake today and at home",
+        title: "Medicines, right on time.",
+        text: "In AbueloOS Family, for iPhone or Android, you add their pills and when to take them. At that time their phone shows a full-screen reminder, with one button to say they've taken it and another to remind them again in 15 minutes.",
+        alt: "AbueloOS Family on Android in test mode: two reminders a day for Manolo, the cholesterol pill at 08:00 and the blood-pressure pill at 20:00, with each relative's battery at the top",
       },
       {
         screen: "family-buttons",
         phone: "yours",
         title: "And change whatever they need.",
         text: "Contacts, medicines and the buttons on their screen, with a live preview. Changes reach their phone at the next sync, every 3 minutes.",
-        alt: "AbueloOS Family on iPhone: a preview of their screen and switches for Radio, My bank and WhatsApp",
+        alt: "AbueloOS Family on iPhone: a preview of Manolo's home screen with Call, WhatsApp, Photos, Ask, Radio and More",
       },
     ],
     screenshotsNote: "Real screenshots with sample data. The app is in Spanish.",

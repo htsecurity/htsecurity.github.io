@@ -71,7 +71,7 @@ const curatedProjects: CuratedProject[] = [
     category: "family",
     flagship: true,
     repository: `${GH}/movil-abuelos`,
-    // AbueloOS ships no APK: the README opens with the 1-minute video and the build steps.
+    // AbueloOS ships no APK: the README opens with the 1:11 video and the build steps.
     action: { kind: "video", href: `${GH}/movil-abuelos#readme` },
     language: "Java",
     license: "MIT",
@@ -96,7 +96,7 @@ const curatedProjects: CuratedProject[] = [
     category: "ai",
     flagship: true,
     repository: `${GH}/freevibe`,
-    // freevibe installs with npx from GitHub and has no release files.
+    // freevibe installs from npm with npx and has no release files.
     action: { kind: "install", href: `${GH}/freevibe#quick-start` },
     language: "TypeScript",
     license: "MIT",

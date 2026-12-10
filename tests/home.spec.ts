@@ -141,7 +141,8 @@ test("sends AbueloOS to its README video in both languages", async ({ page }) =>
     {
       path: "/",
       title: "Un móvil que tus abuelos sí saben usar.",
-      video: "Ver el vídeo (1 min)",
+      video: "Ver el vídeo (1:11)",
+      installTutorial: "Mira cómo se instala (5:39)",
       tileVideo: "Ver el vídeo",
       download: "Descargar",
       openOnGitHub: "Abrir AbueloOS en GitHub",
@@ -149,14 +150,15 @@ test("sends AbueloOS to its README video in both languages", async ({ page }) =>
     {
       path: "/en/",
       title: "A phone your grandparents can actually use.",
-      video: "Watch the video (1 min)",
+      video: "Watch the video (1:11)",
+      installTutorial: "Watch how to install it, in Spanish (5:39)",
       tileVideo: "Watch the video",
       download: "Download",
       openOnGitHub: "Open AbueloOS on GitHub",
     },
   ];
 
-  for (const { path, title, video, tileVideo, download, openOnGitHub } of cases) {
+  for (const { path, title, video, installTutorial, tileVideo, download, openOnGitHub } of cases) {
     await page.goto(path);
     const section = page.locator("#abueloos");
 
@@ -164,6 +166,11 @@ test("sends AbueloOS to its README video in both languages", async ({ page }) =>
     await expect(section.getByRole("link", { name: video })).toHaveAttribute(
       "href",
       "https://github.com/htsecurity/movil-abuelos#readme",
+    );
+    // The install tutorial is in Spanish on both sites, like the app.
+    await expect(section.getByRole("link", { name: installTutorial })).toHaveAttribute(
+      "href",
+      "https://youtu.be/6awlkdtrnnU",
     );
 
     const tile = page.locator('article[aria-labelledby="movil-abuelos-title"]');
@@ -233,6 +240,26 @@ test("links the freevibe videos and current release in each site's language", as
     }
     await expect(section).toContainText(requirement);
     await expect(section.locator("code")).toContainText("npx freevibe");
+  }
+});
+
+test("serves every AbueloOS story screenshot", async ({ page }) => {
+  await page.goto("/");
+  const sources = await page
+    .locator("#abueloos .phone--sticky img")
+    .evaluateAll((images) => images.map((image) => image.getAttribute("src") ?? ""));
+
+  expect(sources).toEqual([
+    "/abueloos/home.webp",
+    "/abueloos/call.webp",
+    "/abueloos/incoming-call.webp",
+    "/abueloos/family-medicines.webp",
+    "/abueloos/family-buttons.webp",
+  ]);
+  for (const source of sources) {
+    const response = await page.request.get(source);
+    expect(response.status(), source).toBe(200);
+    expect(response.headers()["content-type"]).toContain("image/webp");
   }
 });
 

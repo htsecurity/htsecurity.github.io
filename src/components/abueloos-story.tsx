@@ -3,12 +3,14 @@
 import Image from "next/image";
 import { Play } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { GitHubIcon } from "@/components/brand";
+import { GitHubIcon, YouTubeIcon } from "@/components/brand";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
 
 const SITE_URL = "https://htsecurity.github.io/movil-abuelos/";
 const WAITLIST_URL = "https://htsecurity.github.io/movil-abuelos/#lista";
+// The install tutorial on YouTube. It is in Spanish, like the app.
+const INSTALL_TUTORIAL_URL = "https://youtu.be/6awlkdtrnnU";
 const SCREEN_WIDTH = 600;
 const SCREEN_HEIGHT = 1333;
 /** A step becomes active when it crosses the middle band of the viewport. */
@@ -79,6 +81,14 @@ export function AbueloosStory({ project, locale }: AbueloosStoryProps) {
                 {t.code}
               </a>
             </div>
+            <ul className="abuelo-links">
+              <li>
+                <a className="abuelo-link link-line" href={INSTALL_TUTORIAL_URL}>
+                  <YouTubeIcon className="size-4" />
+                  {t.installTutorial}
+                </a>
+              </li>
+            </ul>
           </div>
         </header>
 
