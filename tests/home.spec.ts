@@ -42,7 +42,7 @@ test("renders the portfolio, its keyboard and its twelve projects", async ({ pag
     page.getByRole("link", { name: "Abrir GTA VI Save Lab en GitHub" }),
   ).toHaveAttribute("href", "https://github.com/htsecurity/GTA-VI-Save-Lab");
 
-  // freevibe has only prereleases: its main button opens the install steps.
+  // freevibe installs from npm, so its main button opens the install steps, not a release.
   const freevibe = page.locator('article[aria-labelledby="freevibe-title"]');
   await expect(freevibe.getByRole("link", { name: "Instalar" })).toHaveAttribute(
     "href",

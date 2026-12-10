@@ -170,7 +170,7 @@ const es: Dictionary = {
         phone: "yours",
         title: "Las medicinas, a su hora.",
         text: "En AbueloOS Familia, para iPhone o Android, apuntas sus pastillas y a qué hora. A esa hora su móvil le avisa a pantalla completa, con un botón para decir que ya se la ha tomado y otro para que le vuelva a avisar en 15 minutos.",
-        alt: "AbueloOS Familia en Android, en modo prueba: dos avisos al día para Manolo, la pastilla del colesterol a las 08:00 y la de la tensión a las 20:00, y arriba la batería de cada familiar",
+        alt: "AbueloOS Familia en Android, con datos de ejemplo y sin nube: dos avisos al día para Manolo, la pastilla del colesterol a las 08:00 y la de la tensión a las 20:00, y arriba la batería de cada familiar",
       },
       {
         screen: "family-buttons",
@@ -327,7 +327,7 @@ const en: Dictionary = {
         phone: "yours",
         title: "Medicines, right on time.",
         text: "In AbueloOS Family, for iPhone or Android, you add their pills and when to take them. At that time their phone shows a full-screen reminder, with one button to say they've taken it and another to remind them again in 15 minutes.",
-        alt: "AbueloOS Family on Android in test mode: two reminders a day for Manolo, the cholesterol pill at 08:00 and the blood-pressure pill at 20:00, with each relative's battery at the top",
+        alt: "AbueloOS Family on Android with sample data and no cloud: two reminders a day for Manolo, the cholesterol pill at 08:00 and the blood-pressure pill at 20:00, with each relative's battery at the top",
       },
       {
         screen: "family-buttons",

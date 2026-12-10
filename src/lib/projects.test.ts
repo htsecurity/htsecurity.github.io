@@ -84,7 +84,7 @@ describe("project catalogue", () => {
         kind: "video",
         href: "https://github.com/htsecurity/movil-abuelos#readme",
       });
-      // freevibe has only prereleases, so /releases/latest would 404.
+      // freevibe installs from npm, so its button opens the install steps, not a release.
       expect(freevibe?.action).toEqual({
         kind: "install",
         href: "https://github.com/htsecurity/freevibe#quick-start",
