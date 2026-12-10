@@ -1101,7 +1101,10 @@ span.key {
   user-select: all;
 }
 
+/* A hand selection of the command must not pick up the prompt. */
 .command-prompt {
+  -webkit-user-select: none;
+  user-select: none;
   margin-right: 0.6rem;
   color: var(--color-violet);
 }

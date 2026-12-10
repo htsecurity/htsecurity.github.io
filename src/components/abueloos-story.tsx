@@ -68,6 +68,10 @@ export function AbueloosStory({ project, locale }: AbueloosStoryProps) {
                 </li>
               ))}
             </ul>
+            {/* The copy under the sticky phone is hidden below lg and from
+                screen readers, so this one is seen on small screens and read
+                once at every width. */}
+            <p className="phone-note lg:sr-only">{t.screenshotsNote}</p>
             <div className="cta-row">
               <a className="btn btn-night" href={project.action.href}>
                 <Play aria-hidden="true" className="size-4 fill-current" />

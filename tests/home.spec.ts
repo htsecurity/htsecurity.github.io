@@ -207,6 +207,19 @@ test("copies the freevibe install command", async ({ page, context }) => {
     "npx freevibe",
   );
   expect(await demoSource(page)).toMatch(/\/freevibe\/demo-es\.svg$/);
+  await expect(section.locator("picture img")).toHaveAttribute("alt", /los 4 tests pasan$/);
+});
+
+test("a hand selection of the install command leaves out the $ prompt", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const command = page.locator("#freevibe .command-text");
+
+  // The code element selects as a whole on click; the prompt must not come along.
+  await command.click();
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe("npx freevibe");
+  await page.keyboard.press("ControlOrMeta+C");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("npx freevibe");
 });
 
 test("links the freevibe videos and current release in each site's language", async ({ page }) => {
@@ -240,6 +253,47 @@ test("links the freevibe videos and current release in each site's language", as
     }
     await expect(section).toContainText(requirement);
     await expect(section.locator("code")).toContainText("npx freevibe");
+  }
+});
+
+test("tells visitors at every width that the AbueloOS screenshots use sample data", async ({
+  page,
+}) => {
+  const cases = [
+    { path: "/", note: "Capturas reales con datos de ejemplo." },
+    { path: "/en/", note: "Real screenshots with sample data. The app is in Spanish." },
+  ];
+
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const { path, note } of cases) {
+      await page.goto(path);
+      const counts = await page.locator("#abueloos").evaluate((section, text) => {
+        const notes = Array.from(section.querySelectorAll("p")).filter(
+          (node) => node.textContent === text,
+        );
+        // In the accessibility tree: not under aria-hidden, not under display:none.
+        const isAnnounced = (node: Element) => {
+          if (node.closest('[aria-hidden="true"]')) return false;
+          for (let element: Element | null = node; element; element = element.parentElement) {
+            if (getComputedStyle(element).display === "none") return false;
+          }
+          return true;
+        };
+        // On screen: a real box, so the 1px sr-only copy does not count.
+        const isSeen = (node: Element) => {
+          const box = node.getBoundingClientRect();
+          return box.width > 1 && box.height > 1 && node.checkVisibility();
+        };
+        return {
+          seen: notes.filter(isSeen).length,
+          announced: notes.filter(isAnnounced).length,
+        };
+      }, note);
+
+      // Seen once on every screen, and read once by screen readers, never twice.
+      expect(counts, `${path} at ${width}px`).toEqual({ seen: 1, announced: 1 });
+    }
   }
 });
 

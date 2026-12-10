@@ -176,7 +176,7 @@ const es: Dictionary = {
         screen: "family-buttons",
         phone: "yours",
         title: "Y le cambias lo que haga falta.",
-        text: "Contactos, medicinas y los botones de su pantalla, con vista previa en directo. Los cambios llegan a su móvil en el siguiente sincronizado, cada 3 minutos.",
+        text: "Contactos, medicinas y los botones de su pantalla, con vista previa en directo. Los cambios llegan a su móvil en la siguiente sincronización, cada 3 minutos.",
         alt: "AbueloOS Familia en iPhone: vista previa de la pantalla de inicio de Manolo con Llamar, WhatsApp, Fotos, Preguntar, Radio y Más cosas",
       },
     ],
@@ -215,7 +215,7 @@ const es: Dictionary = {
     feedback: "Dar tu opinión",
     code: "Código en GitHub",
     demoAlt:
-      "Grabación real de freevibe: la tarjeta de bienvenida con la capibara pixelada y un modelo gratis listo para trabajar",
+      "Grabación real de freevibe con un modelo gratis: se le pide arreglar el total de una factura, lee el código, ejecuta los tests que fallan, pide permiso antes de cambiar una línea y los 4 tests pasan",
   },
   tools: {
     title: "Todas las apps.",
@@ -372,7 +372,7 @@ const en: Dictionary = {
     feedback: "Share feedback",
     code: "Code on GitHub",
     demoAlt:
-      "A real freevibe recording: the welcome card with the pixel capybara and a free model ready to work",
+      "A real freevibe session on a free model: asked to fix a wrong invoice total, it reads the code, runs the failing tests, asks before changing one line, and all 4 tests pass",
   },
   tools: {
     title: "Every app.",
