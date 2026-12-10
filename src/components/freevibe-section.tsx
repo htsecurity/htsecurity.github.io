@@ -5,14 +5,21 @@ import { GitHubIcon, YouTubeIcon } from "@/components/brand";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
 
-const COMMAND = "npx github:htsecurity/freevibe";
+const COMMAND = "npx freevibe";
+const RELEASE_TAG = "v0.3.3";
 const FACT_ICONS = [Gift, Repeat, ShieldCheck] as const;
 const DEMO_WIDTH = 637;
 const DEMO_HEIGHT = 444;
-// The v0.2.0 video tutorial on YouTube, recorded in each language.
+// The v0.2.0 video tutorial on YouTube, recorded in each language. It is
+// still the latest tutorial.
 const TUTORIAL_URLS: Record<Locale, string> = {
   es: "https://youtu.be/wOt-kT0huo8",
   en: "https://youtu.be/KeApv_OvuEQ",
+};
+// The 56-second v0.3 video, also recorded in each language.
+const PROMO_URLS: Record<Locale, string> = {
+  es: "https://youtu.be/jHlmtw5v3hw",
+  en: "https://youtu.be/1zPMbdu6cRk",
 };
 
 type FreevibeSectionProps = { project: Project; locale: Locale };
@@ -29,7 +36,8 @@ export function FreevibeSection({ project, locale }: FreevibeSectionProps) {
   });
   const links = [
     { href: TUTORIAL_URLS[locale], label: t.tutorial, Icon: YouTubeIcon },
-    { href: `${project.repository}/releases/tag/v0.2.0`, label: t.release, Icon: Tag },
+    { href: PROMO_URLS[locale], label: t.promo, Icon: YouTubeIcon },
+    { href: `${project.repository}/releases/tag/${RELEASE_TAG}`, label: t.release, Icon: Tag },
     { href: `${project.repository}/discussions`, label: t.feedback, Icon: MessageCircle },
   ];
 

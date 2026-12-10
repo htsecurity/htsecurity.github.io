@@ -70,6 +70,7 @@ export type Dictionary = {
     facts: Principle[];
     quickStart: string;
     tutorial: string;
+    promo: string;
     release: string;
     feedback: string;
     code: string;
@@ -190,7 +191,7 @@ const es: Dictionary = {
     copied: "Copiado",
     copyAria: "Copiar el comando",
     copyFailed: "No se ha podido copiar. Selecciona el comando y cópialo a mano.",
-    requirement: "Necesitas Node.js 22 o superior. La versión 0.2.0 es una versión preliminar.",
+    requirement: "Necesitas Node.js 22 o superior. La versión 0.3.3 es preliminar.",
     facts: [
       {
         title: "Gratis desde el primer minuto",
@@ -207,7 +208,8 @@ const es: Dictionary = {
     ],
     quickStart: "Guía rápida",
     tutorial: "Mira el tutorial (3:58)",
-    release: "Versión 0.2.0",
+    promo: "Vídeo de la v0.3 (56 s)",
+    release: "Versión 0.3.3",
     feedback: "Dar tu opinión",
     code: "Código en GitHub",
     demoAlt:
@@ -345,7 +347,7 @@ const en: Dictionary = {
     copied: "Copied",
     copyAria: "Copy the command",
     copyFailed: "Couldn't copy. Select the command and copy it by hand.",
-    requirement: "Needs Node.js 22 or newer. Version 0.2.0 is a preview.",
+    requirement: "Needs Node.js 22 or newer. Version 0.3.3 is a preview.",
     facts: [
       {
         title: "Free from the first minute",
@@ -362,7 +364,8 @@ const en: Dictionary = {
     ],
     quickStart: "Quick start",
     tutorial: "Watch the tutorial (3:58)",
-    release: "Version 0.2.0",
+    promo: "The v0.3 video (56 s)",
+    release: "Version 0.3.3",
     feedback: "Share feedback",
     code: "Code on GitHub",
     demoAlt:

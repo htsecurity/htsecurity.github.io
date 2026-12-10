@@ -197,23 +197,42 @@ test("copies the freevibe install command", async ({ page, context }) => {
   await section.getByRole("button", { name: "Copiar el comando" }).click();
   await expect(section.getByRole("status")).toHaveText("Copiado");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "npx github:htsecurity/freevibe",
+    "npx freevibe",
   );
   expect(await demoSource(page)).toMatch(/\/freevibe\/demo-es\.svg$/);
 });
 
-test("links the freevibe video tutorial in each site's language", async ({ page }) => {
-  const tutorials = [
-    { path: "/", name: "Mira el tutorial (3:58)", href: "https://youtu.be/wOt-kT0huo8" },
-    { path: "/en/", name: "Watch the tutorial (3:58)", href: "https://youtu.be/KeApv_OvuEQ" },
+test("links the freevibe videos and current release in each site's language", async ({ page }) => {
+  const release = "https://github.com/htsecurity/freevibe/releases/tag/v0.3.3";
+  const cases = [
+    {
+      path: "/",
+      links: [
+        { name: "Mira el tutorial (3:58)", href: "https://youtu.be/wOt-kT0huo8" },
+        { name: "Vídeo de la v0.3 (56 s)", href: "https://youtu.be/jHlmtw5v3hw" },
+        { name: "Versión 0.3.3", href: release },
+      ],
+      requirement: "La versión 0.3.3 es preliminar.",
+    },
+    {
+      path: "/en/",
+      links: [
+        { name: "Watch the tutorial (3:58)", href: "https://youtu.be/KeApv_OvuEQ" },
+        { name: "The v0.3 video (56 s)", href: "https://youtu.be/1zPMbdu6cRk" },
+        { name: "Version 0.3.3", href: release },
+      ],
+      requirement: "Version 0.3.3 is a preview.",
+    },
   ];
 
-  for (const { path, name, href } of tutorials) {
+  for (const { path, links, requirement } of cases) {
     await page.goto(path);
-    await expect(page.locator("#freevibe").getByRole("link", { name })).toHaveAttribute(
-      "href",
-      href,
-    );
+    const section = page.locator("#freevibe");
+    for (const { name, href } of links) {
+      await expect(section.getByRole("link", { name })).toHaveAttribute("href", href);
+    }
+    await expect(section).toContainText(requirement);
+    await expect(section.locator("code")).toContainText("npx freevibe");
   }
 });
 
